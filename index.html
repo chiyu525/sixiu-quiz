@@ -1,0 +1,3654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>思修刷题室 · 56题去重版</title>
+<style>
+  :root {
+    --bg: #f0e8d9;
+    --paper: #fbf7ee;
+    --panel: #fffdf8;
+    --ink: #1d2e2a;
+    --ink-2: #40544e;
+    --muted: #7b7566;
+    --line: #ded2bd;
+    --line-strong: #cbbba2;
+    --red: #b44732;
+    --red-dark: #8f3324;
+    --red-soft: #f8e7df;
+    --green: #2f6e58;
+    --green-dark: #225441;
+    --green-soft: #e3f0e8;
+    --amber: #bd8d4a;
+    --amber-soft: #f8eedb;
+    --blue: #456f86;
+    --blue-soft: #e6eef3;
+    --shadow: 0 16px 44px rgba(64, 48, 27, .09);
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    --display: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255, 251, 238, .95), transparent 32rem),
+      radial-gradient(circle at 100% 14%, rgba(222, 194, 157, .28), transparent 30rem),
+      linear-gradient(180deg, #f3ebdc 0%, #ede4d4 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .36;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(85, 65, 34, .045) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(85, 65, 34, .025) 0 1px, transparent 1px 6px);
+    mix-blend-mode: multiply;
+  }
+  button, input { font: inherit; }
+  button { color: inherit; }
+  button:not(:disabled) { cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 3px solid rgba(180, 71, 50, .42);
+    outline-offset: 3px;
+  }
+  ::selection { background: #e9c7a5; color: #241a10; }
+
+  .app {
+    width: min(1220px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 26px 0 44px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: 28px 32px;
+    color: #f9f1e0;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(214, 164, 102, .22), transparent 22rem),
+      linear-gradient(135deg, #162722 0%, #20362f 58%, #2b4035 100%);
+    box-shadow: 0 22px 52px rgba(25, 37, 30, .26);
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgba(236, 211, 171, .22);
+    border-radius: 21px;
+  }
+  .masthead::after {
+    content: "思修";
+    position: absolute;
+    right: 18px;
+    top: -40px;
+    z-index: -1;
+    color: rgba(255, 247, 230, .035);
+    font-family: var(--display);
+    font-size: clamp(7rem, 16vw, 12rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.08em;
+    transform: rotate(-7deg);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .seal {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    color: #fff6e4;
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #c45a43, #973727);
+    box-shadow: inset 0 0 0 2px rgba(255, 238, 207, .26), 0 10px 24px rgba(0, 0, 0, .2);
+    transform: rotate(-2deg);
+  }
+  .eyebrow {
+    margin: 0 0 3px;
+    color: #d9bf91;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+  }
+  .masthead h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.25;
+  }
+  .masthead-sub {
+    margin: 8px 0 0;
+    color: #cbbfa7;
+    font-size: .82rem;
+  }
+  .mast-stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .stat {
+    min-width: 88px;
+    padding: 10px 14px 9px;
+    border: 1px solid rgba(255, 245, 224, .14);
+    border-radius: 15px;
+    background: rgba(255, 250, 238, .065);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+  .stat-label {
+    display: block;
+    color: #c7b89d;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+  }
+  .stat-value {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-top: 2px;
+    color: #fff5df;
+    font-family: var(--serif);
+    font-size: 1.34rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat-value small { color: #bca989; font-size: .68rem; font-weight: 400; }
+
+  /* ---------- Tabs ---------- */
+  .tabs-wrap {
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    margin: 18px 0 0;
+    pointer-events: none;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 5px;
+    border: 1px solid rgba(206, 190, 163, .75);
+    border-radius: 16px;
+    background: rgba(251, 247, 238, .88);
+    box-shadow: 0 9px 26px rgba(62, 46, 25, .1);
+    backdrop-filter: blur(14px);
+    pointer-events: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+  }
+  .tab:hover { background: rgba(227, 215, 194, .55); }
+  .tab.active {
+    color: #fff8e8;
+    background: var(--ink);
+    box-shadow: 0 6px 16px rgba(29, 46, 42, .22);
+  }
+  .tab .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(226, 209, 184, .7);
+    color: var(--ink-2);
+    font-size: .68rem;
+    font-weight: 700;
+  }
+  .tab.active .count { background: rgba(255, 244, 220, .18); color: #fff2d8; }
+  .tab .tab-mark { font-family: var(--serif); font-size: .78rem; opacity: .55; }
+
+  /* ---------- Views / common ---------- */
+  .view { display: none; }
+  .view.active { display: block; animation: rise .28s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .kicker {
+    margin: 0;
+    color: var(--red);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+  }
+  .hidden { display: none !important; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 17px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease;
+  }
+  .btn:not(:disabled):hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: .46; cursor: not-allowed; }
+  .btn-primary {
+    color: #fff9ec;
+    background: linear-gradient(145deg, #c0523b, #9d3928);
+    box-shadow: 0 8px 18px rgba(153, 55, 39, .22);
+  }
+  .btn-primary:not(:disabled):hover { box-shadow: 0 11px 22px rgba(153, 55, 39, .3); }
+  .btn-ghost {
+    color: var(--ink-2);
+    border-color: var(--line);
+    background: #fffaf0;
+  }
+  .btn-ghost:not(:disabled):hover { border-color: var(--line-strong); background: #fffdf7; }
+  .btn-quiet {
+    padding-inline: 9px;
+    color: var(--muted);
+    border-color: transparent;
+    background: transparent;
+    font-weight: 600;
+  }
+  .btn-quiet:not(:disabled):hover { color: var(--ink); background: rgba(225, 212, 190, .45); }
+  .btn-danger {
+    color: var(--red-dark);
+    border-color: #e5c3b8;
+    background: #fdf2ed;
+  }
+  .btn-danger:not(:disabled):hover { border-color: #d9a798; background: #fbe8e0; }
+  .btn-sm { min-height: 36px; padding: 7px 12px; border-radius: 10px; font-size: .8rem; }
+
+  /* ---------- Practice controls ---------- */
+  .control-deck {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px 22px;
+    margin: 22px 0 16px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 253, 248, .76);
+    box-shadow: 0 6px 22px rgba(64, 48, 27, .05);
+  }
+  .control-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .control-label {
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    white-space: nowrap;
+  }
+  .segmented {
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 11px;
+    background: #ede4d4;
+  }
+  .segmented button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: .79rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .16s ease, box-shadow .16s ease, color .16s ease;
+  }
+  .segmented button:hover { background: rgba(255, 253, 248, .55); }
+  .segmented button.active {
+    color: var(--ink);
+    background: #fffdf8;
+    box-shadow: 0 3px 9px rgba(70, 53, 29, .12);
+    font-weight: 800;
+  }
+  .seg-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(138, 118, 85, .13);
+    color: var(--muted);
+    font-size: .63rem;
+    font-weight: 700;
+  }
+  .segmented button.active .seg-count { background: #f1e7d5; color: var(--ink-2); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffaf0;
+    color: var(--ink-2);
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .filter-chip:hover { border-color: var(--line-strong); background: #fffdf7; }
+  .filter-chip.active { color: #fff8e9; border-color: var(--ink); background: var(--ink); }
+  .filter-chip .chip-count { opacity: .62; font-size: .66rem; }
+  .switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    user-select: none;
+    color: var(--ink-2);
+    font-size: .79rem;
+    font-weight: 600;
+  }
+  .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .switch-track {
+    position: relative;
+    width: 39px;
+    height: 23px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #d9cfbe;
+    box-shadow: inset 0 1px 3px rgba(52, 39, 22, .16);
+    transition: background .18s ease;
+  }
+  .switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fffaf0;
+    box-shadow: 0 2px 5px rgba(52, 39, 22, .22);
+    transition: transform .18s ease;
+  }
+  .switch input:checked + .switch-track { background: var(--amber); }
+  .switch input:checked + .switch-track .switch-knob { transform: translateX(16px); }
+  .switch input:focus-visible + .switch-track { outline: 3px solid rgba(180, 71, 50, .38); outline-offset: 3px; }
+
+  /* ---------- Practice workspace ---------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 302px;
+    gap: 18px;
+    align-items: start;
+  }
+  .question-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 88px;
+  }
+  .question-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: var(--accent, var(--red));
+  }
+  .question-card[data-type="single"] { --accent: #557f96; }
+  .question-card[data-type="multi"] { --accent: #b64c37; }
+  .question-card[data-type="judge"] { --accent: #777236; }
+  .question-card[data-type="empty"] { --accent: #b89a69; }
+
+  .q-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .badge, .topic-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+  }
+  .badge-single { color: #315e77; background: var(--blue-soft); }
+  .badge-multi { color: #9c3c29; background: #f8e5dd; }
+  .badge-judge { color: #5f5b29; background: #eeecd9; }
+  .topic-tag { color: var(--muted); border: 1px solid var(--line); background: #fffaf1; font-weight: 600; }
+  .points {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+  .q-position {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .76rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .recite-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 15px;
+    padding: 10px 13px;
+    border: 1px solid #e5cf9e;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    color: #6d501c;
+    font-size: .79rem;
+    font-weight: 600;
+  }
+  .recite-banner .dot {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #be8e48;
+    color: #fff9e9;
+    font-size: .7rem;
+    font-weight: 800;
+  }
+  .recite-banner button {
+    margin-left: auto;
+    padding: 2px 7px;
+    border: 0;
+    border-radius: 7px;
+    background: rgba(255, 253, 247, .6);
+    color: #77561e;
+    font-size: .74rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .question-stem {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.16rem, 2.05vw, 1.42rem);
+    font-weight: 700;
+    line-height: 1.72;
+    letter-spacing: .015em;
+  }
+  .q-hint {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  .options {
+    display: grid;
+    gap: 9px;
+    margin-top: 21px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fffaf1;
+    color: var(--ink);
+    transition: border-color .17s ease, background .17s ease, box-shadow .17s ease, transform .17s ease;
+  }
+  .option:not(:disabled):hover {
+    border-color: #bca98a;
+    background: #fffdf8;
+    box-shadow: 0 5px 15px rgba(70, 53, 29, .075);
+    transform: translateY(-1px);
+  }
+  .option:disabled { cursor: default; }
+  .option.selected {
+    border-color: var(--ink-2);
+    background: #f3ede0;
+    box-shadow: inset 0 0 0 1px var(--ink-2);
+  }
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    box-shadow: inset 0 0 0 1px rgba(47, 110, 88, .22);
+  }
+  .option.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    box-shadow: inset 0 0 0 1px rgba(180, 71, 50, .16);
+  }
+  .option-key {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 29px;
+    height: 29px;
+    margin-top: 1px;
+    border-radius: 8px;
+    background: #eee4d2;
+    color: var(--ink-2);
+    font-size: .8rem;
+    font-weight: 800;
+    transition: background .17s ease, color .17s ease;
+  }
+  .option.selected .option-key { color: #fff9ec; background: var(--ink); }
+  .option.correct .option-key { color: #fff; background: var(--green); }
+  .option.wrong .option-key { color: #fff; background: var(--red); }
+  .option-text { flex: 1; min-width: 0; padding-top: 1px; font-size: .94rem; line-height: 1.58; }
+  .option-mark {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 21px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: right;
+  }
+  .option.correct .option-mark { color: var(--green-dark); }
+  .option.wrong .option-mark { color: var(--red-dark); }
+
+  .feedback {
+    margin-top: 20px;
+    padding: 16px 17px;
+    border: 1px solid;
+    border-radius: 15px;
+  }
+  .feedback.ok { border-color: #b9d8c8; background: #eef7f1; }
+  .feedback.bad { border-color: #e5bdb3; background: #fcF1ec; }
+  .feedback.recite { border-color: #e2cfa8; background: #fbf4e6; }
+  .feedback-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .feedback-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: #fff;
+    font-size: .86rem;
+    font-weight: 800;
+  }
+  .feedback.ok .feedback-icon { background: var(--green); }
+  .feedback.bad .feedback-icon { background: var(--red); }
+  .feedback.recite .feedback-icon { background: var(--amber); }
+  .feedback-head h3 { margin: 0; font-family: var(--serif); font-size: 1.06rem; }
+  .score-pill {
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .55);
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .answer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    margin: 5px 0;
+    font-size: .86rem;
+  }
+  .answer-label { color: var(--muted); font-size: .76rem; font-weight: 700; white-space: nowrap; }
+  .answer-token {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .56);
+    color: var(--ink-2);
+    font-size: .82rem;
+    line-height: 1.4;
+  }
+  .answer-token strong { color: inherit; }
+  .feedback.ok .answer-token { color: var(--green-dark); }
+  .feedback.bad .answer-token.correct-token { color: var(--green-dark); }
+  .feedback.bad .answer-token.wrong-token { color: var(--red-dark); }
+  .feedback-note { margin: 8px 0 0; color: var(--muted); font-size: .77rem; }
+  .tip {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(106, 88, 59, .22);
+  }
+  .tip-label {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .58);
+    color: var(--red-dark);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+  }
+  .tip p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.65; }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+  }
+  .actions-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .shortcut-hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: .7rem;
+  }
+  kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 1px 5px;
+    border: 1px solid #d8cab2;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #fffaf0;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: .65rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    padding: 34px 16px;
+    text-align: center;
+  }
+  .empty-mark {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 17px;
+    border: 1px solid #e0d0b3;
+    border-radius: 21px;
+    background: #faf1e1;
+    color: #b48a4f;
+    font-family: var(--display);
+    font-size: 31px;
+    transform: rotate(-3deg);
+  }
+  .empty-state h2 { margin: 0 0 7px; font-family: var(--serif); font-size: 1.35rem; }
+  .empty-state p { max-width: 360px; margin: 0 0 18px; color: var(--muted); font-size: .86rem; }
+
+  /* ---------- Answer sheet aside ---------- */
+  .aside-panel { min-width: 0; }
+  .side-card {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: 0 10px 28px rgba(64, 48, 27, .07);
+    padding: 17px;
+  }
+  .side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .side-head h2 { margin: 0; font-family: var(--serif); font-size: 1.03rem; letter-spacing: .03em; }
+  .side-head .side-percent { color: var(--red); font-size: .8rem; font-weight: 800; }
+  .round-line { color: var(--muted); font-size: .78rem; }
+  .progress-track {
+    height: 8px;
+    margin: 8px 0 13px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #eee5d5;
+  }
+  .progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--green), #78a18c);
+    transition: width .3s ease;
+  }
+  .round-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 13px;
+  }
+  .round-stat {
+    padding: 8px 9px;
+    border: 1px solid #eee2ce;
+    border-radius: 10px;
+    background: #fdf8ee;
+  }
+  .round-stat span { display: block; color: var(--muted); font-size: .65rem; }
+  .round-stat strong { display: block; margin-top: 1px; font-family: var(--serif); font-size: 1.02rem; }
+  .sheet-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 13px 0 8px;
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+  }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+  }
+  .sheet-cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fffaf0;
+    color: var(--ink-2);
+    font-size: .73rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease, color .15s ease;
+  }
+  .sheet-cell:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+  .sheet-cell.ok { border-color: #a9cdbb; background: var(--green-soft); color: var(--green-dark); }
+  .sheet-cell.bad { border-color: #dfb3a8; background: var(--red-soft); color: var(--red-dark); }
+  .sheet-cell.current { box-shadow: 0 0 0 2px #fffdf8, 0 0 0 4px var(--amber); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 11px;
+    margin-top: 11px;
+    color: var(--muted);
+    font-size: .67rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border: 1px solid var(--line); border-radius: 3px; background: #fffaf0; }
+  .legend .l-ok { border-color: #a9cdbb; background: var(--green-soft); }
+  .legend .l-bad { border-color: #dfb3a8; background: var(--red-soft); }
+  .side-actions { display: grid; gap: 7px; margin-top: 15px; }
+  .side-note {
+    margin: 11px 0 0;
+    color: var(--muted);
+    font-size: .67rem;
+    line-height: 1.55;
+  }
+  .sheet-empty { grid-column: 1 / -1; margin: 12px 0 4px; color: var(--muted); font-size: .78rem; }
+
+  /* ---------- Wrong book ---------- */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 22px 0 18px;
+  }
+  .page-head h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 3px 0 5px;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.25;
+  }
+  .head-description { max-width: 600px; margin: 0; color: var(--muted); font-size: .86rem; }
+  .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--red-soft);
+    color: var(--red-dark);
+    font-family: var(--sans);
+    font-size: .82rem;
+    font-weight: 800;
+  }
+  .wrong-list { display: grid; gap: 12px; }
+  .wrong-card {
+    position: relative;
+    padding: 19px 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: 0 8px 22px rgba(64, 48, 27, .055);
+  }
+  .wrong-card::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #d89784;
+  }
+  .wrong-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+  .wrong-stem {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.72;
+  }
+  .wrong-answer-area { margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .wrong-answer-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 3px 0; font-size: .82rem; }
+  .wrong-tip { margin: 7px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+  .wrong-state { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; color: var(--green-dark); font-size: .74rem; font-weight: 700; }
+  .wrong-state.pending { color: var(--muted); }
+  .wrong-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+  .empty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 390px;
+    padding: 32px 18px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 22px;
+    background: rgba(255, 253, 248, .62);
+    text-align: center;
+  }
+  .empty-box .empty-mark { margin-bottom: 14px; }
+  .empty-box h2 { margin: 0 0 7px; font-family: var(--serif); font-size: 1.25rem; }
+  .empty-box p { max-width: 380px; margin: 0 0 17px; color: var(--muted); font-size: .84rem; }
+
+  /* ---------- Notes ---------- */
+  .notes-wrap { width: min(1050px, 100%); margin: 22px auto 0; }
+  .notes-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 28px 30px;
+    border: 1px solid #e2c9aa;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 95% 10%, rgba(255, 255, 255, .65), transparent 15rem),
+      linear-gradient(135deg, #f8ead7, #f5dfc9 62%, #f2d5bc);
+    box-shadow: 0 12px 30px rgba(105, 73, 37, .1);
+  }
+  .notes-hero::after {
+    content: "背";
+    position: absolute;
+    right: 28px;
+    bottom: -37px;
+    color: rgba(154, 105, 59, .09);
+    font-family: var(--display);
+    font-size: 10rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .notes-hero .seal { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 15px; font-size: 28px; }
+  .notes-hero h2 {
+    max-width: 680px;
+    margin: 4px 0 8px;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.7vw, 1.9rem);
+    line-height: 1.45;
+  }
+  .notes-hero p { max-width: 680px; margin: 0; color: #6e563a; font-size: .87rem; }
+  .notes-hero .kicker { color: #9d4d33; }
+  .note-section {
+    margin-top: 16px;
+    padding: 23px 24px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--panel);
+    box-shadow: 0 8px 24px rgba(64, 48, 27, .055);
+  }
+  .note-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .note-num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 25px;
+    margin-top: 3px;
+    padding: 0 8px;
+    border: 1px solid #e6cdb4;
+    border-radius: 999px;
+    background: #fbf0e4;
+    color: var(--red-dark);
+    font-family: var(--serif);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .note-head h3 { margin: 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; }
+  .note-head p { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid #e9deca; border-radius: 14px; }
+  .study-table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: .84rem; }
+  .study-table th {
+    padding: 10px 13px;
+    background: #f5ecdd;
+    color: #65553d;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .study-table td { padding: 10px 13px; vertical-align: top; border-top: 1px solid #eee4d3; line-height: 1.65; }
+  .study-table tr:nth-child(even) td { background: #fffdf8; }
+  .study-table td:first-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .study-table td strong { color: var(--red-dark); }
+  .study-table .ok-mark { color: var(--green-dark); font-weight: 800; }
+  .study-table .no-mark { color: var(--red-dark); font-weight: 800; }
+  .mnemonic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+  }
+  .mnemonic {
+    padding: 13px 14px;
+    border: 1px solid #ead8b8;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fcf5e8, #f9eedc);
+  }
+  .mnemonic .formula {
+    margin: 0 0 3px;
+    color: var(--red-dark);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    line-height: 1.45;
+  }
+  .mnemonic p { margin: 0; color: #6e604b; font-size: .78rem; line-height: 1.55; }
+  .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .compare-card {
+    padding: 15px 16px;
+    border: 1px solid #e5d7c0;
+    border-radius: 14px;
+    background: #fffaf2;
+  }
+  .compare-card h4 { margin: 0 0 7px; color: var(--ink); font-family: var(--serif); font-size: 1rem; }
+  .compare-card p { margin: 4px 0; color: var(--ink-2); font-size: .82rem; }
+  .compare-card .cmp-label { color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .06em; }
+  .callout {
+    margin: 13px 0 0;
+    padding: 12px 15px;
+    border-left: 4px solid var(--red);
+    border-radius: 0 12px 12px 0;
+    background: #fbf0e8;
+    color: #694333;
+    font-size: .83rem;
+    line-height: 1.65;
+  }
+  .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  .phase {
+    padding: 14px;
+    border: 1px solid #e5d7c0;
+    border-radius: 14px;
+    background: #fffaf2;
+  }
+  .phase .phase-no {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff8e9;
+    font-family: var(--serif);
+    font-size: .76rem;
+    font-weight: 700;
+  }
+  .phase h4 { margin: 0 0 4px; font-family: var(--serif); font-size: .98rem; }
+  .phase p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #e8dcc9;
+    border-radius: 11px;
+    background: #fffaf2;
+    color: var(--ink-2);
+    font-size: .81rem;
+    line-height: 1.55;
+  }
+  .check-item .check-mark {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: .67rem;
+    font-weight: 900;
+  }
+  .study-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .study-steps li {
+    position: relative;
+    padding: 10px 13px 10px 38px;
+    border: 1px solid #eadfcd;
+    border-radius: 11px;
+    background: #fffaf2;
+    color: var(--ink-2);
+    font-size: .82rem;
+    line-height: 1.65;
+  }
+  .study-steps li::before {
+    content: attr(data-step);
+    position: absolute;
+    top: 10px;
+    left: 11px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f1e3cd;
+    color: var(--red-dark);
+    font-size: .64rem;
+    font-weight: 800;
+  }
+  .study-steps strong { color: var(--ink); }
+
+  /* ---------- Footer / modal / toast ---------- */
+  .app-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: .71rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .app-footer .footer-mark { color: var(--amber); margin: 0 5px; }
+
+  dialog.finish-dialog {
+    width: min(440px, calc(100vw - 32px));
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  dialog.finish-dialog::backdrop {
+    background: rgba(21, 30, 26, .48);
+    backdrop-filter: blur(4px);
+  }
+  .dialog-card {
+    padding: 27px 25px 23px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: 0 24px 70px rgba(20, 28, 24, .32);
+    text-align: center;
+  }
+  .dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border: 1px solid #e5d4b8;
+    border-radius: 16px;
+    background: #faf1e1;
+    color: var(--red-dark);
+    font-family: var(--display);
+    font-size: 27px;
+    transform: rotate(-3deg);
+  }
+  .dialog-card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.45rem; }
+  .dialog-card p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.65; }
+  .finish-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: 17px 0;
+  }
+  .finish-stat { padding: 9px 6px; border: 1px solid #eadfcd; border-radius: 11px; background: #fffaf2; }
+  .finish-stat span { display: block; color: var(--muted); font-size: .66rem; }
+  .finish-stat strong { display: block; margin-top: 1px; font-family: var(--serif); font-size: 1.05rem; }
+  .dialog-actions { display: grid; gap: 8px; }
+  .dialog-actions .btn { width: 100%; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 100;
+    max-width: calc(100vw - 32px);
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 244, 222, .22);
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff8e8;
+    box-shadow: 0 12px 30px rgba(21, 30, 26, .28);
+    font-size: .8rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; }
+    .aside-panel { order: 2; }
+    .question-card { order: 1; }
+    .notes-wrap { margin-top: 18px; }
+  }
+
+  @media (max-width: 760px) {
+    .masthead { align-items: flex-start; flex-direction: column; padding: 24px 22px; border-radius: 23px; }
+    .mast-stats { width: 100%; }
+    .stat { flex: 1; min-width: 0; }
+    .control-deck { align-items: flex-start; padding: 12px; }
+    .control-group { width: 100%; }
+    .control-label { width: 54px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr; }
+    .notes-hero { align-items: flex-start; padding: 22px 20px; }
+    .notes-hero .seal { width: 45px; height: 45px; font-size: 23px; }
+    .note-section { padding: 19px 16px; }
+    .table-wrap { border: 0; border-radius: 0; overflow: visible; }
+    .study-table { display: block; min-width: 0; }
+    .study-table thead { display: none; }
+    .study-table tbody { display: grid; gap: 8px; }
+    .study-table tr {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid #eadfcd;
+      border-radius: 12px;
+      background: #fffaf2;
+    }
+    .study-table tr:nth-child(even) td { background: transparent; }
+    .study-table td {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent !important;
+    }
+    .study-table td:first-child {
+      margin-bottom: 3px;
+      color: var(--red-dark);
+      font-size: .73rem;
+      letter-spacing: .03em;
+      white-space: normal;
+    }
+    .study-table td:first-child::before {
+      content: "◆";
+      margin-right: 5px;
+      color: #d2ab78;
+      font-size: .5rem;
+      vertical-align: 2px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .app { width: min(100% - 22px, 1220px); padding-top: 14px; }
+    .brand { gap: 12px; }
+    .seal { width: 52px; height: 52px; font-size: 27px; border-radius: 14px; }
+    .masthead-sub { font-size: .76rem; }
+    .tabs-wrap { justify-content: flex-start; margin-top: 12px; }
+    .tab { padding: 9px 12px; }
+    .control-deck { margin-top: 14px; }
+    .control-group { gap: 6px; }
+    .control-label { width: 50px; font-size: .66rem; }
+    .question-card { padding: 19px 16px 18px; border-radius: 21px; }
+    .q-position { width: 100%; margin-left: 0; }
+    .option { padding: 11px 12px; gap: 9px; }
+    .option-key { width: 27px; height: 27px; }
+    .option-text { font-size: .9rem; }
+    .feedback { padding: 14px; }
+    .actions { align-items: stretch; flex-direction: column; }
+    .actions-main { width: 100%; justify-content: stretch; margin-left: 0; }
+    .actions-main .btn { flex: 1 1 auto; }
+    .shortcut-hint { display: none; }
+    .empty-state { min-height: 360px; }
+    .page-head { margin-top: 18px; }
+    .wrong-card { padding: 16px 14px; }
+    .finish-stats { gap: 5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">修</div>
+      <div>
+        <p class="eyebrow">思想道德修养与法律基础</p>
+        <h1>思修刷题室</h1>
+        <p class="masthead-sub">56 题去重整理 · 按原图标准答案录入</p>
+      </div>
+    </div>
+    <div class="mast-stats" aria-label="答题统计">
+      <div class="stat">
+        <span class="stat-label">已答</span>
+        <div class="stat-value"><span id="statAnswered">0</span><small>/ <span id="statTotal">56</span></small></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">正确率</span>
+        <div class="stat-value"><span id="statAccuracy">—</span></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">错题</span>
+        <div class="stat-value"><span id="statWrong">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" aria-label="功能切换">
+      <button type="button" class="tab active" data-tab="practice"><span class="tab-mark">01</span>刷题</button>
+      <button type="button" class="tab" data-tab="wrong"><span class="tab-mark">02</span>错题本 <span class="count" id="wrongTabCount">0</span></button>
+      <button type="button" class="tab" data-tab="notes"><span class="tab-mark">03</span>背诵口诀</button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="view active" id="view-practice" aria-label="刷题">
+      <div class="control-deck" aria-label="练习设置">
+        <div class="control-group">
+          <span class="control-label">范围</span>
+          <div class="segmented" id="modeSeg" role="group" aria-label="练习范围">
+            <button type="button" data-mode="all">全部 <span class="seg-count" id="modeAllCount">56</span></button>
+            <button type="button" data-mode="wrong">错题重练 <span class="seg-count" id="modeWrongCount">0</span></button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">题型</span>
+          <div class="chip-row" id="filterChips" role="group" aria-label="题型筛选">
+            <button type="button" class="filter-chip" data-filter="all">全部 <span class="chip-count" data-count="all">56</span></button>
+            <button type="button" class="filter-chip" data-filter="single">单选 <span class="chip-count" data-count="single">23</span></button>
+            <button type="button" class="filter-chip" data-filter="multi">多选 <span class="chip-count" data-count="multi">24</span></button>
+            <button type="button" class="filter-chip" data-filter="judge">判断 <span class="chip-count" data-count="judge">9</span></button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">题序</span>
+          <div class="segmented" id="orderSeg" role="group" aria-label="题目顺序">
+            <button type="button" data-order="seq">顺序</button>
+            <button type="button" data-order="random">随机</button>
+          </div>
+        </div>
+        <label class="switch" title="直接显示正确答案，不记录作答">
+          <input type="checkbox" id="reciteToggle">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span>背题模式</span>
+        </label>
+      </div>
+
+      <div class="workspace">
+        <section class="quiz-area">
+          <article class="question-card" id="questionCard" data-type="empty">
+            <div class="empty-state">
+              <div class="empty-mark" aria-hidden="true">题</div>
+              <h2>题库准备中</h2>
+              <p>加载完成后即可开始刷题。</p>
+            </div>
+          </article>
+        </section>
+
+        <aside class="aside-panel" aria-label="答题卡">
+          <div class="side-card">
+            <div class="side-head">
+              <h2>答题卡</h2>
+              <span class="side-percent" id="roundPercent">0%</span>
+            </div>
+            <div class="round-line" id="roundText">本轮 0 / 0 题</div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="roundFill"></div></div>
+            <div class="round-stats">
+              <div class="round-stat"><span>本组已答</span><strong id="roundDone">0</strong></div>
+              <div class="round-stat"><span>本组答对</span><strong id="roundCorrect">0</strong></div>
+            </div>
+            <div class="sheet-label"><span>题号</span><span>点击跳题</span></div>
+            <div class="sheet-grid" id="sheetGrid"></div>
+            <div class="legend" aria-label="图例">
+              <span><i></i>未答</span>
+              <span><i class="l-ok"></i>正确</span>
+              <span><i class="l-bad"></i>错误</span>
+            </div>
+            <div class="side-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="restartRound">重新开始本轮</button>
+            </div>
+            <p class="side-note">重新开始只清空作答记录，错题本会保留。进度自动保存在本机浏览器。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-wrong" aria-label="错题本">
+      <div class="page-head">
+        <div>
+          <p class="kicker">复盘</p>
+          <h2>错题本 <span class="count-badge" id="wrongHeadCount">0</span></h2>
+          <p class="head-description">答错会自动收入；确认掌握后，点“移出错题本”把它从待复习清单里划掉。</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-primary" id="startWrongPractice">开始错题重练</button>
+          <button type="button" class="btn btn-danger" id="clearWrong">清空错题本</button>
+        </div>
+      </div>
+      <div id="wrongContent"></div>
+    </section>
+
+    <section class="view" id="view-notes" aria-label="背诵口诀">
+      <div class="notes-wrap">
+        <div class="notes-hero">
+          <div class="seal" aria-hidden="true">记</div>
+          <div>
+            <p class="kicker">考前速记 · 方法篇</p>
+            <h2>别从第一题硬背。先背“搭配”，再刷“陷阱”，最后用口诀收口。</h2>
+            <p>这套题里，很多题其实在考同一组固定关系。把关系记住，选项会自己浮出来。</p>
+          </div>
+        </div>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">01</span>
+            <div>
+              <h3>固定搭配表：先把“核心 / 原则 / 重点”背成条件反射</h3>
+              <p>单选最爱考这些固定关系，看到前半句就要能接后半句。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead>
+                <tr><th>关键词</th><th>必背结论</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>社会主义道德建设</td><td>为人民服务是<strong>核心</strong>，集体主义是<strong>原则</strong>，诚实守信是<strong>重点</strong></td></tr>
+                <tr><td>社会主义核心价值观</td><td>以<strong>爱国主义</strong>为核心的民族精神，以<strong>改革创新</strong>为核心的时代精神</td></tr>
+                <tr><td>民族精神</td><td>是民族优秀文化的<strong>核心和灵魂</strong>；爱国主义是民族精神的<strong>核心</strong></td></tr>
+                <tr><td>社会意识</td><td>社会核心价值体系是社会意识的<strong>本质体现</strong></td></tr>
+                <tr><td>大学生思政教育</td><td>理想信念是<strong>核心</strong>，爱国主义是<strong>重点</strong>，道德建设是<strong>基础</strong>，全面发展是<strong>目标</strong></td></tr>
+                <tr><td>全面发展教育</td><td>德育处于<strong>主导</strong>地位</td></tr>
+                <tr><td>国防观念</td><td>爱国主义是重要<strong>思想基础</strong></td></tr>
+                <tr><td>理想与信念</td><td>理想是信念的<strong>根据和前提</strong>；信念是实现理想的重要<strong>保障</strong></td></tr>
+                <tr><td>理想</td><td>形式是<strong>主观</strong>的，内容是<strong>客观</strong>的</td></tr>
+                <tr><td>人生价值</td><td>社会价值看<strong>贡献</strong>，自我价值看<strong>满足</strong>；根本途径是<strong>实践</strong></td></tr>
+                <tr><td>道德起源</td><td>劳动是<strong>首要前提</strong>，社会关系是<strong>客观条件</strong>，自我意识是<strong>主观条件</strong></td></tr>
+                <tr><td>人的价值范畴</td><td>社会学、伦理学、人生哲学</td></tr>
+                <tr><td>中国梦</td><td>是<strong>历史的、现实的、未来的</strong></td></tr>
+                <tr><td>国际社会</td><td>以<strong>民族国家</strong>为互动主体</td></tr>
+                <tr><td>社会公德</td><td>调整人与人、人与社会、<strong>人与自然</strong>的关系</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">02</span>
+            <div>
+              <h3>反向题避坑清单：看到这些问法，先圈出否定词</h3>
+              <p>“不属于 / 不包括 / 错误 / 不是”是丢分重灾区。下面这些就是你这次错题里最典型的反向陷阱。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead>
+                <tr><th>题干陷阱</th><th>正确判断 / 记忆提示</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>不属于社会公德基本特征</td><td><span class="no-mark">自由性</span>；正确特征是基础性、广泛性、继承性、简明性</td></tr>
+                <tr><td>不是道德起源的第一个历史前提</td><td>除<strong>劳动</strong>外全选；问“不是”时尤其小心</td></tr>
+                <tr><td>增强改革创新本领不包括</td><td><span class="no-mark">思考创新问题</span>；应为思维、目标、实践三项</td></tr>
+                <tr><td>社会价值与自我价值关系理解错误</td><td><span class="no-mark">自我价值是因、社会价值是果</span>；社会价值才是根本和前提</td></tr>
+                <tr><td>理想起支配作用的是道德理想</td><td><span class="no-mark">错</span>，起支配作用的是社会理想</td></tr>
+                <tr><td>理想的实现在于抓住当下机遇</td><td><span class="no-mark">错</span>，根本在实践和艰苦奋斗</td></tr>
+                <tr><td>不同发展阶段体现理想的阶级性</td><td><span class="no-mark">错</span>，这是时代性；不同阶级才对应阶级性</td></tr>
+                <tr><td>信念是理想的根据和前提</td><td><span class="no-mark">错</span>，说反了：理想是信念的根据和前提</td></tr>
+                <tr><td>理想和信念都是对客观规律的正确认识</td><td><span class="no-mark">错</span>，理想有科学／非科学，信念有正确／错误</td></tr>
+                <tr><td>所有理想美丽、现实社会丑恶</td><td><span class="no-mark">错</span>，绝对化；理想源于现实又高于现实</td></tr>
+                <tr><td>遵守社会公德不需要行政和法律手段</td><td><span class="no-mark">错</span>，说法太绝对</td></tr>
+                <tr><td>极端个人主义值得提倡</td><td><span class="no-mark">错</span>，它是剥削阶级人生观，绝不提倡</td></tr>
+                <tr><td>行业不正之风违背爱岗敬业</td><td>本题<strong>不选</strong>爱岗敬业；按题库答案选服务群众、奉献社会、办事公道、诚实守信</td></tr>
+                <tr><td>社会主义道德包括革命性、社会性</td><td><strong>不选</strong>；只选科学性、实践性、群众性</td></tr>
+                <tr><td>理想特征包括主观性</td><td><strong>不选</strong>；理想特征＝时代性、实践性、超越性</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">03</span>
+            <div>
+              <h3>口诀卡片：把多选题压缩成几个字</h3>
+              <p>先记口诀，再回填完整表述。不要只背字母，考场上要靠关键词认题。</p>
+            </div>
+          </div>
+          <div class="mnemonic-grid">
+            <div class="mnemonic"><p class="formula">基广继简</p><p>社会公德四特征：基础性、广泛性、继承性、简明性；排除“自由性”。</p></div>
+            <div class="mnemonic"><p class="formula">尊男女，夫勤邻</p><p>家庭美德五项：尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里团结。</p></div>
+            <div class="mnemonic"><p class="formula">知情意信行</p><p>道德品质五要素：认识、情感、意志、信念、行为。</p></div>
+            <div class="mnemonic"><p class="formula">时实超</p><p>理想三特征：时代性、实践性、超越性。</p></div>
+            <div class="mnemonic"><p class="formula">科实群</p><p>社会主义道德三特征：科学性、实践性、群众性。</p></div>
+            <div class="mnemonic"><p class="formula">两实践一榜样</p><p>职业道德修养：日常生活实践、社会实践、向榜样学习。</p></div>
+            <div class="mnemonic"><p class="formula">能尽 · 物精 · 动效</p><p>价值评价三统一：能力大小与贡献尽力、物质贡献与精神贡献、动机与效果。</p></div>
+            <div class="mnemonic"><p class="formula">高 · 正 · 统</p><p>集体主义内容：集体利益高于个人利益、重视正当个人利益、二者辩证统一。</p></div>
+            <div class="mnemonic"><p class="formula">社伦人</p><p>人的价值属于社会学、伦理学、人生哲学。</p></div>
+            <div class="mnemonic"><p class="formula">灯 · 源 · 柱 · 盾</p><p>科学理想作用：指路明灯、力量源泉、精神支柱、防腐拒变思想武器。</p></div>
+            <div class="mnemonic"><p class="formula">社 · 德 · 身 · 知</p><p>实现人生价值条件：社会历史条件、思想道德修养、身心素质、科学文化知识。</p></div>
+            <div class="mnemonic"><p class="formula">高远 · 大事 · 躬行</p><p>大学生实现理想：立志当高远、立志做大事、立志须躬行。</p></div>
+            <div class="mnemonic"><p class="formula">性质科非，时间远近</p><p>按性质分科学／非科学；按时间分长远／近期；按内容分生活／职业／道德／社会理想。</p></div>
+            <div class="mnemonic"><p class="formula">劳动是唯一“第一”</p><p>道德起源的第一个历史前提只有劳动；社会关系是客观条件，自我意识是主观条件。</p></div>
+          </div>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">04</span>
+            <div>
+              <h3>同类对比：最容易混的六组概念</h3>
+              <p>考场上很多选项不是错，而是“串门”了。把成对概念放在一起记。</p>
+            </div>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>民族精神 vs 时代精神</h4>
+              <p><span class="cmp-label">民族精神</span><br>民族优秀文化的核心和灵魂；核心是<strong>爱国主义</strong>。</p>
+              <p><span class="cmp-label">时代精神</span><br>核心是<strong>改革创新</strong>。</p>
+            </div>
+            <div class="compare-card">
+              <h4>理想 vs 信念</h4>
+              <p><span class="cmp-label">理想</span><br>信念的根据和前提；形式主观、内容客观；有科学／非科学之分。</p>
+              <p><span class="cmp-label">信念</span><br>实现理想的重要保障；有正确／错误之分。</p>
+            </div>
+            <div class="compare-card">
+              <h4>社会价值 vs 自我价值</h4>
+              <p><span class="cmp-label">社会价值</span><br>个人对他人、社会的贡献；是根本和前提。</p>
+              <p><span class="cmp-label">自我价值</span><br>个人对自身需要的满足，以及社会对个人的尊重和满足。</p>
+            </div>
+            <div class="compare-card">
+              <h4>人生观“四件套”</h4>
+              <p><span class="cmp-label">人生观</span> 对人生问题的总看法，包含人生目的、人生态度、人生价值。</p>
+              <p><span class="cmp-label">人生目的</span> 为什么活着；<span class="cmp-label">人生态度</span> 稳定的心理倾向和基本意愿；<span class="cmp-label">人生价值</span> 活得有没有意义。</p>
+            </div>
+            <div class="compare-card">
+              <h4>德育 / 智育 / 体育 / 美育</h4>
+              <p><strong>德育</strong>：主导地位，灵魂和统帅。</p>
+              <p>智育是基础，体育是物质保证，美育是动力；四育缺一不可。</p>
+            </div>
+            <div class="compare-card">
+              <h4>三大道德领域</h4>
+              <p><span class="cmp-label">社会公德</span> 文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法。</p>
+              <p><span class="cmp-label">职业道德</span> 爱岗敬业、诚实守信、办事公道、服务群众、奉献社会；<span class="cmp-label">家庭美德</span> 尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里团结。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">05</span>
+            <div>
+              <h3>三遍刷题法：用错题本完成闭环</h3>
+              <p>不用一次刷很多，关键是每一遍都有不同目标。</p>
+            </div>
+          </div>
+          <div class="phase-grid">
+            <div class="phase">
+              <span class="phase-no">1</span>
+              <h4>第一遍：全刷，找盲区</h4>
+              <p>按题型顺序做，不熟的题不要死磕。答错自动进错题本；错得离谱的题，开“背题模式”看一遍速记。</p>
+            </div>
+            <div class="phase">
+              <span class="phase-no">2</span>
+              <h4>第二遍：只刷错题</h4>
+              <p>在“错题重练”里先遮住提示自答，答对后再点“已掌握，移出错题本”。能说清为什么错，才算真的会。</p>
+            </div>
+            <div class="phase">
+              <span class="phase-no">3</span>
+              <h4>第三遍：只背口诀</h4>
+              <p>考前只看固定搭配表、反向清单和口诀卡。重点扫“核心／原则／重点”和易混对比。</p>
+            </div>
+          </div>
+          <p class="callout"><strong>复述法：</strong>每道错题不要只看“正确答案”，用一句话说出错因。例如：“这题问的是‘不属于’，我漏看了否定词”“这题把理想和信念的因果关系说反了”。说不出来，就说明还没有真正掌握。</p>
+          <ol class="study-steps" style="margin-top: 12px;">
+            <li data-step="1"><strong>当天：</strong>做完当天的新题，立即把错题过一遍；只看“正确答案＋速记”，不抄题干。</li>
+            <li data-step="2"><strong>次日：</strong>用“错题重练”自测。答对后仍不确定的，先留在错题本，过两天再测。</li>
+            <li data-step="3"><strong>三天后 / 考前：</strong>只看错题本和口诀卡，重点回看反向题与多选题的固定搭配。</li>
+            <li data-step="4"><strong>考场动作：</strong>先圈出“不属于 / 不包括 / 错误 / 不是”；多选题先排除绝对化、负向、无关系选项，再在剩余项里找教材固定表述。</li>
+          </ol>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-num">06</span>
+            <div>
+              <h3>考前 10 分钟：只扫这 12 条</h3>
+              <p>进考场前不要再开新题，把这张清单过一遍就够了。</p>
+            </div>
+          </div>
+          <div class="check-grid">
+            <div class="check-item"><span class="check-mark">✓</span><span>为人民服务是核心，集体主义是原则，诚实守信是重点。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>民族精神核心是爱国主义，时代精神核心是改革创新。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>民族精神是民族优秀文化的核心和灵魂。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>理想是信念的根据和前提；信念是实现理想的重要保障。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>理想：形式主观、内容客观；特征＝时代性、实践性、超越性。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>社会价值看贡献，自我价值看满足；根本途径是实践。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>社会公德：基广继简；调整人与人、人与社会、人与自然。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>家庭美德：尊男女，夫勤邻（五项全选）。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>道德品质：知情意信行；社会主义道德：科实群。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>道德起源第一前提只有劳动；社会关系是客观条件，自我意识是主观条件。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>中国梦：历史的、现实的、未来的。</span></div>
+            <div class="check-item"><span class="check-mark">✓</span><span>德育主导；人的价值属于社会学、伦理学、人生哲学。</span></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    已按图片中的标准答案整理 · 重复题已合并 · 共 <span id="footerCount">56</span> 题
+    <span class="footer-mark">·</span>
+    进度保存在本机浏览器，换设备不会同步
+  </footer>
+</div>
+
+<dialog class="finish-dialog" id="finishDialog" aria-labelledby="finishTitle">
+  <div class="dialog-card">
+    <div class="dialog-icon" aria-hidden="true">收</div>
+    <h2 id="finishTitle">这一组刷完了</h2>
+    <p id="finishSummary">把错题再过一遍，效果会比继续开新题更好。</p>
+    <div class="finish-stats">
+      <div class="finish-stat"><span>本组题数</span><strong id="finishTotal">0</strong></div>
+      <div class="finish-stat"><span>已作答</span><strong id="finishDone">0</strong></div>
+      <div class="finish-stat"><span>答对</span><strong id="finishCorrect">0</strong></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="finishPrimary">去错题本</button>
+      <button type="button" class="btn btn-ghost" id="finishClose">留在本页</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="quizData" type="application/json">[
+  {
+    "id": "S01",
+    "type": "single",
+    "points": 1,
+    "topic": "道德基础",
+    "stem": "（）是人的各种道德情感、情绪的总和，起着一种自我道德评价的作用。",
+    "options": [
+      "信念",
+      "规则",
+      "良心",
+      "爱心"
+    ],
+    "answer": [
+      "C"
+    ],
+    "tip": "“自我道德评价”对应良心。良心像内心的法官，是道德情感、情绪的总和。"
+  },
+  {
+    "id": "S02",
+    "type": "single",
+    "points": 1,
+    "topic": "为人民服务",
+    "stem": "“以服务人民为荣、以背离人民为耻”是社会主义荣辱观的重要内容之一。毛泽东的《为人民服务》这篇著名文章是为一个全心全意为人民服务的普通战士写的悼词，这个普通战士是（）。",
+    "options": [
+      "王杰",
+      "雷锋",
+      "白求恩",
+      "张思德"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "《为人民服务》悼念的是张思德；《纪念白求恩》写的是白求恩。别把“普通战士”错记成雷锋。"
+  },
+  {
+    "id": "S03",
+    "type": "single",
+    "points": 1,
+    "topic": "改革创新",
+    "stem": "增强改革创新本领不包括（）。",
+    "options": [
+      "培养创新思维",
+      "投身创新实践",
+      "明确创新目标",
+      "思考创新问题"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "改革创新本领记三项：培养创新思维、明确创新目标、投身创新实践；“思考创新问题”是干扰项。"
+  },
+  {
+    "id": "S04",
+    "type": "single",
+    "points": 1,
+    "topic": "国防观念",
+    "stem": "（）是我国社会主义国防观念的重要思想基础。",
+    "options": [
+      "爱国主义",
+      "社会主义",
+      "奉献主义",
+      "集体主义"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "国防观念的思想基础是爱国主义。说到国防、国家安全，优先联想“爱国”。"
+  },
+  {
+    "id": "S05",
+    "type": "single",
+    "points": 1,
+    "topic": "道德起源",
+    "stem": "道德产生的主观条件是（）。",
+    "options": [
+      "社会关系的形成",
+      "社会分工的不同",
+      "个人利益与集体利益矛盾",
+      "人类自我意识的形成和发展"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "道德起源三句话：劳动是首要前提，社会关系是客观条件，自我意识是主观条件。"
+  },
+  {
+    "id": "S06",
+    "type": "single",
+    "points": 1,
+    "topic": "社会公德",
+    "stem": "下列不属于社会公德的基本特征的是（ ）",
+    "options": [
+      "基础性",
+      "自由性",
+      "继承性",
+      "广泛性"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "社会公德四特征：基础性、广泛性、继承性、简明性；没有“自由性”。"
+  },
+  {
+    "id": "S07",
+    "type": "single",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "当个人理想与社会理想发生矛盾时，我们应该（ ）。",
+    "options": [
+      "在个人理想中实现社会理想",
+      "在社会理想中实现个人理想",
+      "用个人理想改造社会理想",
+      "使个人理想服从社会理想"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "个人理想从属于社会理想；发生矛盾时，个人理想服从社会理想。"
+  },
+  {
+    "id": "S08",
+    "type": "single",
+    "points": 1,
+    "topic": "爱国主义",
+    "stem": "抛弃国外优越的生活与工作条件，历尽千难万险，回归祖国的怀抱，投身到祖国的建设中的，被评为“两弹一星”的功臣而受到国家的表彰的爱国科学家是（ ）。",
+    "options": [
+      "邓稼先",
+      "钱学森",
+      "梁守槃",
+      "金先仲"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "放弃国外优厚待遇、历经阻挠艰难归国的是钱学森；邓稼先的关键词是隐姓埋名、扎根戈壁。"
+  },
+  {
+    "id": "S09",
+    "type": "single",
+    "points": 1,
+    "topic": "人生价值",
+    "stem": "下列说法中，对社会价值与自我价值的关系理解错误的是( )。",
+    "options": [
+      "人生的自我价值必须与社会价值相结合，并通过社会价值表现出来",
+      "社会价值的创造过程与自我价值的实现过程是统一的",
+      "不创造社会价值，就无从实现自我价值",
+      "实现自我价值是因，创造社会价值是果"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "社会价值是前提和根本，不能说“自我价值是因、社会价值是果”；D项把因果关系倒置了。"
+  },
+  {
+    "id": "S10",
+    "type": "single",
+    "points": 1,
+    "topic": "民族精神",
+    "stem": "一个民族优秀文化的核心和灵魂是（ ）",
+    "options": [
+      "民族团结",
+      "民族精神",
+      "集体主义",
+      "爱国主义"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "民族精神是民族优秀文化的核心和灵魂；爱国主义是民族精神的核心。两层关系要分清。"
+  },
+  {
+    "id": "S11",
+    "type": "single",
+    "points": 1,
+    "topic": "爱国主义",
+    "stem": "以下关于爱国主义与拥护祖国统一具有一致性的说法正确的是（ ）",
+    "options": [
+      "它对海外侨胞不作要求",
+      "它主要是对生活在大陆的中国公民的基本要求",
+      "它是对一切生活在中国的人提出的基本要求",
+      "它是对全体中华儿女提出的基本要求"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "拥护祖国统一是对全体中华儿女的基本要求，包括港澳台同胞和海外侨胞。"
+  },
+  {
+    "id": "S12",
+    "type": "single",
+    "points": 1,
+    "topic": "人生观",
+    "stem": "人们通过生活实践所形成的对人生问题的一种稳定的心理倾向和基本意愿是( )。",
+    "options": [
+      "人生观",
+      "人生态度",
+      "人生价值",
+      "人生目的"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "“稳定的心理倾向和基本意愿”＝人生态度；人生目的是“为什么活着”，人生价值是“活得有没有意义”。"
+  },
+  {
+    "id": "S13",
+    "type": "single",
+    "points": 1,
+    "topic": "人生价值",
+    "stem": "实现人生价值的根本途径是( )。",
+    "options": [
+      "选择正确的人生价值目标",
+      "树立为人民服务的人生观",
+      "进行积极的创造性的实践活动",
+      "自觉提高自我的主体意识"
+    ],
+    "answer": [
+      "C"
+    ],
+    "tip": "根本途径只认“实践”：进行积极的、创造性的实践活动。目标、人生观、主体意识都是条件。"
+  },
+  {
+    "id": "S14",
+    "type": "single",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "加强和改进大学生思想政治教育工作，应以（ ）为核心，深入进行树立正确的世界观、人生观和价值观教育。",
+    "options": [
+      "社会主义荣辱观教育",
+      "公民道德教育",
+      "理想信念教育",
+      "民族精神教育"
+    ],
+    "answer": [
+      "C"
+    ],
+    "tip": "大学生思政教育：理想信念是核心，爱国主义是重点，道德建设是基础，全面发展是目标。"
+  },
+  {
+    "id": "S15",
+    "type": "single",
+    "points": 1,
+    "topic": "道德建设",
+    "stem": "我国社会主义道德建设要以为人民服务为核心，以集体主义为原则，以（ ）。",
+    "options": [
+      "文明礼貌为重点",
+      "诚实守信为重点",
+      "崇尚科学为重点",
+      "艰苦朴素为重点"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "固定搭配：为人民服务是核心，集体主义是原则，诚实守信是重点。"
+  },
+  {
+    "id": "S16",
+    "type": "single",
+    "points": 1,
+    "topic": "爱国主义",
+    "stem": "在当代中国，中华人民共和国每一个公民必须坚持的立场和态度是（ ）",
+    "options": [
+      "爱国主义与爱社会主义的统一",
+      "爱国主义与爱中华民族的统一",
+      "爱国主义与爱中国文化的统一",
+      "爱国主义与爱中国历史的统一"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "当代中国爱国主义的本质要求：爱国主义与爱社会主义相统一，并扩展到爱中国共产党、爱人民。"
+  },
+  {
+    "id": "S17",
+    "type": "single",
+    "points": 1,
+    "topic": "核心价值",
+    "stem": "社会意识的本质体现是：（ ）",
+    "options": [
+      "社会法律",
+      "社会核心价值体系",
+      "社会规范",
+      "社会道德"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "“社会意识的本质体现”对应社会核心价值体系。看到“本质体现”，优先想核心价值体系。"
+  },
+  {
+    "id": "S18",
+    "type": "single",
+    "points": 1,
+    "topic": "国际社会",
+    "stem": "当今的国际社会架构仍然是以（）为国际社会的互动主体。",
+    "options": [
+      "民族国家",
+      "大国集团",
+      "发展中国家",
+      "发达国家"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "国际社会的互动主体是民族国家／主权国家；大国集团、发达国家等都不是基本主体。"
+  },
+  {
+    "id": "S19",
+    "type": "single",
+    "points": 1,
+    "topic": "民族精神",
+    "stem": "社会主义核心价值观强调以（）为核心的民族精神。",
+    "options": [
+      "改革创新",
+      "爱国主义",
+      "与时俱进",
+      "社会主义"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "民族精神的核心是爱国主义；时代精神的核心是改革创新。见到“民族精神”就选爱国主义。"
+  },
+  {
+    "id": "S20",
+    "type": "single",
+    "points": 1,
+    "topic": "社会公德",
+    "stem": "社会公德涵盖了（ ）。",
+    "options": [
+      "人与人、人与社会、人与世界之间的关系",
+      "人与人、人与社会、人与环境之间的关系",
+      "人与人、人与社会、人与动物之间的关系",
+      "人与人、人与社会、人与自然之间的关系"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "社会公德调整三大关系：人与人、人与社会、人与自然。不是“世界、环境、动物”。"
+  },
+  {
+    "id": "S21",
+    "type": "single",
+    "points": 1,
+    "topic": "民族精神",
+    "stem": "中国民族精神的核心是（）。",
+    "options": [
+      "爱国主义",
+      "中国特色社会主义",
+      "马克思主义信仰",
+      "改革创新"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "中华民族精神＝爱国主义；时代精神＝改革创新。这两个“核心”必须成对记住。"
+  },
+  {
+    "id": "S22",
+    "type": "single",
+    "points": 1,
+    "topic": "全面发展",
+    "stem": "在全面发展的教育中德智体美是缺一不可，统一存在的，其中处于主导地位的是（）",
+    "options": [
+      "美育",
+      "智育",
+      "德育",
+      "体育"
+    ],
+    "answer": [
+      "C"
+    ],
+    "tip": "德育处在主导地位，是灵魂和统帅；智育、体育、美育各有功能，但不能抢“主导”。"
+  },
+  {
+    "id": "S23",
+    "type": "single",
+    "points": 1,
+    "topic": "马克思主义",
+    "stem": "背离或放弃马克思主义，就会（）、（）。",
+    "options": [
+      "败坏道德；失去信仰",
+      "沦为奴隶；丧失自信",
+      "不断落后；无法前进",
+      "失去灵魂；迷失方向"
+    ],
+    "answer": [
+      "D"
+    ],
+    "tip": "马克思主义是“灵魂”和“方向”：背离或放弃，就会失去灵魂、迷失方向。"
+  },
+  {
+    "id": "M01",
+    "type": "multi",
+    "points": 2,
+    "topic": "集体主义",
+    "stem": "社会主义道德建设之所以要以集体主义为原则，是因为（）",
+    "options": [
+      "以马克思列宁主义、毛泽东思想、邓小平理论和“三个代表”重要思想为指导的社会主义先进文化，为集体主义的实施创造了文化前提",
+      "生产资料公有制占主体地位的社会主义基本经济制度，为集体主义的实施创造了经济前提",
+      "以工人阶级为领导阶级、以共产党为执政党的人民当家作主的国体、政体，为集体主义的实施创造了政治前提",
+      "“国而忘家，公而忘私”的中华民族优良传统道德，为集体主义的实施创造了历史前提",
+      "“人民群众是历史的创造者”的哲学原理，为集体主义的实施创造了哲学前提"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "tip": "集体主义的三前提：文化前提、经济前提、政治前提（A、B、C）。历史前提和哲学前提是干扰项。"
+  },
+  {
+    "id": "M02",
+    "type": "multi",
+    "points": 2,
+    "topic": "理想信念",
+    "stem": "作为人生奋斗目标，进步的科学理想的作用是（）",
+    "options": [
+      "评价人生价值的客观标准",
+      "防腐拒变的思想武器",
+      "人生的指路明灯",
+      "人生的力量源泉",
+      "人生的精神支柱"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "科学理想的四个作用：指路明灯、力量源泉、精神支柱、防腐拒变的思想武器。评价人生价值的客观标准不是理想。"
+  },
+  {
+    "id": "M03",
+    "type": "multi",
+    "points": 2,
+    "topic": "人生价值",
+    "stem": "人生价值是自我价值和社会价值的统一。下列选择是指人生的社会价值的有（）。",
+    "options": [
+      "个体的人生活动对自身的生存和发展所具有的价值",
+      "个人通过劳动、创造对社会和人民所做的贡献",
+      "社会对个人的尊重和满足",
+      "个体的人生活动对社会、他人来说所具有的价值",
+      "个人对自身需要的满足程度"
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "tip": "社会价值看“贡献”，自我价值看“满足”。B、D是对社会和他人的贡献；A、C、E都是满足。"
+  },
+  {
+    "id": "M04",
+    "type": "multi",
+    "points": 2,
+    "topic": "理想信念",
+    "stem": "理想具有的特征是（）",
+    "options": [
+      "主观性",
+      "时代性",
+      "实践性",
+      "超越性",
+      "随意性"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "tip": "理想三特征：时代性、实践性、超越性。理想形式虽主观、内容却客观，但“主观性”不是本题特征；随意性更错。"
+  },
+  {
+    "id": "M05",
+    "type": "multi",
+    "points": 2,
+    "topic": "职业道德",
+    "stem": "提高职业道德修养的方法有（）",
+    "options": [
+      "在日常生活中实践",
+      "在社会中实践",
+      "向榜样学习法",
+      "努力学习伦理学",
+      "学习法律制度"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "tip": "职业道德修养＝两实践一榜样：日常生活实践、社会实践、向榜样学习。"
+  },
+  {
+    "id": "M06",
+    "type": "multi",
+    "points": 2,
+    "topic": "家庭美德",
+    "stem": "下列符合婚姻家庭道德的是（）",
+    "options": [
+      "赡养尊敬老人、抚养教育子女",
+      "邻里和睦团结",
+      "一夫一妻、平等互爱",
+      "婚姻自主、互信互谅",
+      "计划生育、优生优育"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "这五项都是婚姻家庭领域的正面道德要求，全选。"
+  },
+  {
+    "id": "M07",
+    "type": "multi",
+    "points": 2,
+    "topic": "家庭美德",
+    "stem": "家庭美德的内容有（）。",
+    "options": [
+      "男女平等",
+      "夫妻和睦",
+      "邻里团结",
+      "勤俭持家",
+      "尊老爱幼"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "家庭美德五项全选：尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里团结。口诀：尊男女，夫勤邻。"
+  },
+  {
+    "id": "M08",
+    "type": "multi",
+    "points": 2,
+    "topic": "道德品质",
+    "stem": "道德品质的表现是（）。",
+    "options": [
+      "行为",
+      "信念",
+      "意志",
+      "情感",
+      "认识"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "道德品质五要素：知、情、意、信、行——认识、情感、意志、信念、行为，全选。"
+  },
+  {
+    "id": "M09",
+    "type": "multi",
+    "points": 2,
+    "topic": "中国梦",
+    "stem": "中国梦是 () 。",
+    "options": [
+      "现实的",
+      "意识层面的",
+      "未来的",
+      "历史的",
+      "想象的"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "tip": "中国梦是历史的、现实的，也是未来的；“意识层面”“想象”都是干扰项。"
+  },
+  {
+    "id": "M10",
+    "type": "multi",
+    "points": 2,
+    "topic": "集体主义",
+    "stem": "集体主义的主要内容是（） 。",
+    "options": [
+      "重视正当的个人利益",
+      "社会本质的必然要求",
+      "集体利益与个人利益是矛盾的对立体（统一体）",
+      "调节个人与社会的利益",
+      "集体利益高于个人利益"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "tip": "集体主义内容三要点：集体利益高于个人利益、重视正当个人利益、二者辩证统一。B是依据，D是作用。"
+  },
+  {
+    "id": "M11",
+    "type": "multi",
+    "points": 2,
+    "topic": "人生观",
+    "stem": "关于极端个人主义人生观的分析，表述正确的有（）",
+    "options": [
+      "它夸大了人生的某方面需要，而无视人的全面性和人生的整体需要",
+      "它是一种值得提倡的人生观",
+      "它忽视或否认社会性是人的存在和活动的本质属性",
+      "它讨论人生问题的出发点和落脚点都是一己之私利",
+      "它是剥削阶级的人生观，反映的都是狭隘的剥削阶级利益"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "极端个人主义：一己之私、否认社会性、夸大某方面需要、剥削阶级人生观。B“值得提倡”必错。"
+  },
+  {
+    "id": "M12",
+    "type": "multi",
+    "points": 2,
+    "topic": "人生价值",
+    "stem": "在价值评价的过程中应坚持的原则（ ）",
+    "options": [
+      "索取与享受相统一的原则",
+      "目的与手段相统一原则",
+      "坚持能力有大小与贡献须尽力统一",
+      "物质贡献与精神贡献相统一",
+      "动机与效果相统一"
+    ],
+    "answer": [
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "价值评价三统一：能力大小与贡献尽力统一、物质贡献与精神贡献统一、动机与效果统一。"
+  },
+  {
+    "id": "M13",
+    "type": "multi",
+    "points": 2,
+    "topic": "社会公德",
+    "stem": "社会公德是全体公民在社会交往和公共生活中应该遵循的行为准则。在现代社会，遵守社会公德是（ ）",
+    "options": [
+      "精神文明建设的基础性工程",
+      "每个社会成员的自觉选择，不需要辅之以行政和法律的手段",
+      "提高劳动者技能的重要途径",
+      "维护社会公共生活正常秩序的必要条件",
+      "成为一个有道德的人的最基本要求"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ],
+    "tip": "社会公德的意义：基础性工程、正常秩序的必要条件、做有道德的人最基本要求。B“不需要法律行政手段”太绝对。"
+  },
+  {
+    "id": "M14",
+    "type": "multi",
+    "points": 2,
+    "topic": "公共秩序",
+    "stem": "在当代社会，维护公共秩序对经济社会健康发展具有重要意义，体现在（ ）",
+    "options": [
+      "有序的公共生活是完善个人道德的有效途径",
+      "有序的公共生活是国家现代化和文明程度的重要标志",
+      "有序的公共生活是构建和谐社会的重要条件",
+      "有序的公共生活是提高社会成员生活质量的基本保证",
+      "有序的公共生活是经济健康发展的前提"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "公共秩序意义：现代化文明标志、和谐社会条件、生活质量保证、经济发展前提。A不是教材表述。"
+  },
+  {
+    "id": "M15",
+    "type": "multi",
+    "points": 2,
+    "topic": "职业道德",
+    "stem": "各种行业不正之风违背了职业道德（ ）的要求。",
+    "options": [
+      "服务群众",
+      "奉献社会",
+      "办事公道",
+      "诚实守信",
+      "爱岗敬业"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "tip": "按本题题库答案，行业不正之风违背服务群众、奉献社会、办事公道、诚实守信；不选爱岗敬业。"
+  },
+  {
+    "id": "M16",
+    "type": "multi",
+    "points": 2,
+    "topic": "理想信念",
+    "stem": "从性质上划分，理想可分为（ ）",
+    "options": [
+      "科学理想",
+      "长远理想",
+      "近期理想",
+      "非科学理想",
+      "生活理想"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "tip": "理想分类：按性质分科学／非科学；按时间分长远／近期；按内容分生活／职业／道德／社会理想。"
+  },
+  {
+    "id": "M17",
+    "type": "multi",
+    "points": 2,
+    "topic": "社会公德",
+    "stem": "社会公德的基本特征是（ ）",
+    "options": [
+      "简明性",
+      "基础性",
+      "自由性",
+      "广泛性",
+      "继承性"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "tip": "社会公德特征：简明、基础、广泛、继承，四选；自由性不选。口诀：基广继简。"
+  },
+  {
+    "id": "M18",
+    "type": "multi",
+    "points": 2,
+    "topic": "社会主义道德",
+    "stem": "社会主义道德的基本特征包括（ ）。",
+    "options": [
+      "科学性",
+      "实践性",
+      "革命性",
+      "社会性",
+      "群众性"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "E"
+    ],
+    "tip": "社会主义道德三特征：科学性、实践性、群众性。口诀：科实群。"
+  },
+  {
+    "id": "M19",
+    "type": "multi",
+    "points": 2,
+    "topic": "理想信念",
+    "stem": "任何信仰都包含着的基本方面有（）",
+    "options": [
+      "理念",
+      "理想",
+      "信念",
+      "真理",
+      "谬误"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "tip": "信仰的两个基本方面：理想和信念。看到“信仰”就想“理想＋信念”这两端。"
+  },
+  {
+    "id": "M20",
+    "type": "multi",
+    "points": 2,
+    "topic": "道德起源",
+    "stem": "以下（）不是人类道德起源的第一个历史前提？",
+    "options": [
+      "劳动",
+      "人的自我认知",
+      "社会关系",
+      "人类的自我评价",
+      "人的同类关系"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "唯一“第一个历史前提”是劳动。题目问“不是”，所以除劳动外全选。"
+  },
+  {
+    "id": "M21",
+    "type": "multi",
+    "points": 2,
+    "topic": "理想信念",
+    "stem": "实现人生理想，大学生必须（）",
+    "options": [
+      "立志须躬行",
+      "立志为自己",
+      "立志当高远",
+      "立志当实际",
+      "立志做大事"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "tip": "实现理想三立志：立志当高远、立志做大事、立志须躬行。“为自己”“当实际”不是本题表述。"
+  },
+  {
+    "id": "M22",
+    "type": "multi",
+    "points": 2,
+    "topic": "人生价值",
+    "stem": "实现人生价值的条件有（）。",
+    "options": [
+      "良好的思想道德修养",
+      "一定的社会历史条件",
+      "良好的身体心理素质",
+      "丰富的人情关系",
+      "丰富的科学文化知识"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "tip": "实现人生价值的条件：社会历史条件、思想道德修养、身心素质、科学文化知识。“人情关系”不选。"
+  },
+  {
+    "id": "M23",
+    "type": "multi",
+    "points": 2,
+    "topic": "公共秩序",
+    "stem": "公共秩序是由一定规则维系的人们公共生活的一种有序化状态，以下（）属于公共秩序。",
+    "options": [
+      "工作秩序",
+      "营业秩序",
+      "网络秩序",
+      "教学秩序",
+      "娱乐秩序"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "tip": "公共生活延伸到哪里，公共秩序就到哪里：工作、营业、网络、教学、娱乐秩序都包括。"
+  },
+  {
+    "id": "M24",
+    "type": "multi",
+    "points": 2,
+    "topic": "人生价值",
+    "stem": "人的价值属于（）的范畴。",
+    "options": [
+      "经济学",
+      "社会学",
+      "伦理学",
+      "政治学",
+      "人生哲学"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ],
+    "tip": "人的价值属于社会学、伦理学、人生哲学，不属于经济学和政治学。口诀：社伦人。"
+  },
+  {
+    "id": "J01",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "信念是实现理想的重要保障。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "正确。配套记：理想是信念的根据和前提，信念是实现理想的重要保障。"
+  },
+  {
+    "id": "J02",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "个人理想与社会理想的关系实质上是个人与社会关系在理想层面的反映。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "正确。个人与社会的关系，投射到理想层面，就是个人理想与社会理想的关系。"
+  },
+  {
+    "id": "J03",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "理想好比泥土中生长出来的花，它虽然生长在泥土中，但它又不是泥土。所有理想看起来常常是美丽的，而现实社会则看来是丑恶的。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误。理想源于现实又高于现实；不能把现实都说成“丑恶”，这是绝对化和把理想与现实对立。"
+  },
+  {
+    "id": "J04",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "人的理想有多种类型，但其中起支配作用的是人的道德理想。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误。起支配作用的是社会理想，不是道德理想。"
+  },
+  {
+    "id": "J05",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "理想的形式是主观的，但理想的内容是客观的。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "A"
+    ],
+    "tip": "正确。理想是主观形式与客观内容的统一。"
+  },
+  {
+    "id": "J06",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "理想的实现在于抓住当下的机遇。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误。理想实现根本在于实践和艰苦奋斗，不能简化为“抓住机遇”。"
+  },
+  {
+    "id": "J07",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "信念是理想的根据和前提。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误，说反了。理想是信念的根据和前提，信念是实现理想的重要保障。"
+  },
+  {
+    "id": "J08",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "处在不同社会发展阶段的人们，对社会发展规律认识和把握的深度与广度不同，所形成的理想也必然不同。这体现了理想具有阶级性。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误。不同社会发展阶段→理想的时代性；不同阶级→阶级性。题干讲的是时代性。"
+  },
+  {
+    "id": "J09",
+    "type": "judge",
+    "points": 1,
+    "topic": "理想信念",
+    "stem": "理想和信念都是人们在现实基础上对客观规律的正确认识，在很多情况下，理想亦是信念，信念亦是理想。（）",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": [
+      "B"
+    ],
+    "tip": "错误。理想有科学与非科学之分，信念有正确与错误之分，不能都说成“对客观规律的正确认识”。"
+  }
+]</script>
+<script>
+(() => {
+  "use strict";
+
+  const QUESTIONS = JSON.parse(document.getElementById("quizData").textContent);
+  const BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+  const TYPE_META = {
+    single: { label: "单选题", short: "单" },
+    multi: { label: "多选题", short: "多" },
+    judge: { label: "判断题", short: "判" }
+  };
+  const STORAGE_KEY = "sixiu-quiz-v1";
+  const VALID_TABS = new Set(["practice", "wrong", "notes"]);
+  const VALID_MODES = new Set(["all", "wrong"]);
+  const VALID_ORDERS = new Set(["seq", "random"]);
+  const VALID_FILTERS = new Set(["all", "single", "multi", "judge"]);
+  const ANSWER_LETTERS = ["A", "B", "C", "D", "E"];
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  const els = {
+    statAnswered: $("#statAnswered"),
+    statAccuracy: $("#statAccuracy"),
+    statWrong: $("#statWrong"),
+    wrongTabCount: $("#wrongTabCount"),
+    wrongHeadCount: $("#wrongHeadCount"),
+    modeAllCount: $("#modeAllCount"),
+    modeWrongCount: $("#modeWrongCount"),
+    roundPercent: $("#roundPercent"),
+    roundText: $("#roundText"),
+    roundFill: $("#roundFill"),
+    roundDone: $("#roundDone"),
+    roundCorrect: $("#roundCorrect"),
+    sheetGrid: $("#sheetGrid"),
+    questionCard: $("#questionCard"),
+    reciteToggle: $("#reciteToggle"),
+    wrongContent: $("#wrongContent"),
+    finishDialog: $("#finishDialog"),
+    finishTitle: $("#finishTitle"),
+    finishSummary: $("#finishSummary"),
+    finishTotal: $("#finishTotal"),
+    finishDone: $("#finishDone"),
+    finishCorrect: $("#finishCorrect"),
+    finishPrimary: $("#finishPrimary"),
+    finishClose: $("#finishClose"),
+    toast: $("#toast")
+  };
+
+  let storageOK = true;
+  let state = createDefaultState();
+  let wrongSet = new Set();
+  let sequence = [];
+  let drafts = new Map();
+  let toastTimer = null;
+
+  function createDefaultState() {
+    return {
+      answers: {},
+      wrongIds: [],
+      currentId: null,
+      mode: "all",
+      order: "seq",
+      filter: "all",
+      recite: false,
+      tab: "practice"
+    };
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function isExactAnswer(q, selected) {
+    if (!Array.isArray(selected) || selected.length !== q.answer.length) return false;
+    const chosen = new Set(selected);
+    return q.answer.every(letter => chosen.has(letter));
+  }
+
+  function normalizeAnswerRecord(q, record) {
+    if (!record || typeof record !== "object" || !Array.isArray(record.selected)) return null;
+    const allowed = new Set(q.options.map((_, i) => ANSWER_LETTERS[i]));
+    const selected = [...new Set(record.selected.filter(letter => allowed.has(letter)))].sort();
+    if (!selected.length) return null;
+    if (q.type !== "multi" && selected.length !== 1) return null;
+    return {
+      selected,
+      correct: isExactAnswer(q, selected),
+      ts: typeof record.ts === "number" ? record.ts : Date.now()
+    };
+  }
+
+  function loadState() {
+    let raw = null;
+    try {
+      raw = window.localStorage.getItem(STORAGE_KEY);
+    } catch (error) {
+      storageOK = false;
+      return;
+    }
+    if (!raw) return;
+    try {
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+
+      const loaded = createDefaultState();
+      if (saved.answers && typeof saved.answers === "object") {
+        for (const [id, record] of Object.entries(saved.answers)) {
+          const q = BY_ID.get(id);
+          if (!q) continue;
+          const normalized = normalizeAnswerRecord(q, record);
+          if (normalized) loaded.answers[id] = normalized;
+        }
+      }
+      if (Array.isArray(saved.wrongIds)) {
+        loaded.wrongIds = [...new Set(saved.wrongIds.filter(id => BY_ID.has(id)))];
+      }
+      if (typeof saved.currentId === "string" && BY_ID.has(saved.currentId)) loaded.currentId = saved.currentId;
+      if (VALID_MODES.has(saved.mode)) loaded.mode = saved.mode;
+      if (VALID_ORDERS.has(saved.order)) loaded.order = saved.order;
+      if (VALID_FILTERS.has(saved.filter)) loaded.filter = saved.filter;
+      loaded.recite = Boolean(saved.recite);
+      if (VALID_TABS.has(saved.tab)) loaded.tab = saved.tab;
+      state = loaded;
+    } catch (error) {
+      // 损坏的旧记录只当作“没有记录”，不影响本地存储继续使用。
+    }
+  }
+
+  function persist() {
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        answers: state.answers,
+        wrongIds: [...wrongSet],
+        currentId: state.currentId,
+        mode: state.mode,
+        order: state.order,
+        filter: state.filter,
+        recite: state.recite,
+        tab: state.tab
+      }));
+    } catch (error) {
+      storageOK = false;
+    }
+  }
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function poolForCurrentSettings() {
+    return QUESTIONS.filter(q => {
+      if (state.filter !== "all" && q.type !== state.filter) return false;
+      if (state.mode === "wrong" && !wrongSet.has(q.id)) return false;
+      return true;
+    });
+  }
+
+  function rebuildSequence(options = {}) {
+    const { reshuffle = true } = options;
+    const pool = poolForCurrentSettings();
+    sequence = pool.map(q => q.id);
+    if (reshuffle && state.order === "random") shuffle(sequence);
+    if (!state.currentId || !sequence.includes(state.currentId)) {
+      state.currentId = sequence[0] || null;
+    }
+  }
+
+  function currentQuestion() {
+    return state.currentId ? BY_ID.get(state.currentId) : null;
+  }
+
+  function currentIndex() {
+    return state.currentId ? sequence.indexOf(state.currentId) : -1;
+  }
+
+  function sortLetters(letters) {
+    return [...new Set(letters)].sort();
+  }
+
+  function removeFromSequence(id) {
+    const index = sequence.indexOf(id);
+    if (index === -1) return;
+    const wasCurrent = state.currentId === id;
+    sequence.splice(index, 1);
+    if (wasCurrent) {
+      state.currentId = sequence[index] || sequence[index - 1] || null;
+    }
+  }
+
+  function showToast(message) {
+    if (!els.toast) return;
+    window.clearTimeout(toastTimer);
+    els.toast.textContent = message;
+    els.toast.classList.add("show");
+    toastTimer = window.setTimeout(() => els.toast.classList.remove("show"), 2200);
+  }
+
+  function setTabControls(tab) {
+    $$(".tab").forEach(button => {
+      const active = button.dataset.tab === tab;
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    $$(".view").forEach(view => {
+      view.classList.toggle("active", view.id === `view-${tab}`);
+    });
+  }
+
+  function switchTab(tab, options = {}) {
+    const { scroll = true } = options;
+    if (!VALID_TABS.has(tab)) return;
+    state.tab = tab;
+    persist();
+    setTabControls(tab);
+    renderTopStats();
+    if (tab === "practice") renderPractice();
+    if (tab === "wrong") renderWrong();
+    if (scroll) window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  function renderTopStats() {
+    const records = Object.values(state.answers);
+    const answered = records.length;
+    const correct = records.filter(record => record.correct).length;
+    const accuracy = answered ? `${Math.round((correct / answered) * 100)}%` : "—";
+    els.statAnswered.textContent = String(answered);
+    els.statAccuracy.textContent = accuracy;
+    els.statWrong.textContent = String(wrongSet.size);
+    els.wrongTabCount.textContent = String(wrongSet.size);
+    els.wrongHeadCount.textContent = String(wrongSet.size);
+    els.modeAllCount.textContent = String(QUESTIONS.length);
+    els.modeWrongCount.textContent = String(wrongSet.size);
+    els.reciteToggle.checked = Boolean(state.recite);
+  }
+
+  function renderControls() {
+    $$("#modeSeg [data-mode]").forEach(button => {
+      const active = button.dataset.mode === state.mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $$("#filterChips [data-filter]").forEach(button => {
+      const active = button.dataset.filter === state.filter;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $$("#orderSeg [data-order]").forEach(button => {
+      const active = button.dataset.order === state.order;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    els.reciteToggle.checked = Boolean(state.recite);
+
+    const counts = { all: QUESTIONS.length, single: 0, multi: 0, judge: 0 };
+    QUESTIONS.forEach(q => { counts[q.type] += 1; });
+    $$("[data-count]").forEach(node => {
+      node.textContent = String(counts[node.dataset.count] || 0);
+    });
+  }
+
+  function renderRound() {
+    const questionTotal = sequence.length;
+    const doneIds = sequence.filter(id => state.answers[id]);
+    const correctCount = doneIds.filter(id => state.answers[id].correct).length;
+    const percent = questionTotal ? Math.round((doneIds.length / questionTotal) * 100) : 0;
+    els.roundPercent.textContent = `${percent}%`;
+    els.roundText.textContent = `本轮 ${doneIds.length} / ${questionTotal} 题`;
+    els.roundFill.style.width = `${percent}%`;
+    els.roundDone.textContent = String(doneIds.length);
+    els.roundCorrect.textContent = String(correctCount);
+  }
+
+  function renderSheet() {
+    if (!sequence.length) {
+      els.sheetGrid.innerHTML = '<p class="sheet-empty">当前筛选下暂无题目。</p>';
+      return;
+    }
+    els.sheetGrid.innerHTML = sequence.map((id, index) => {
+      const q = BY_ID.get(id);
+      const record = state.answers[id];
+      const status = record ? (record.correct ? "已答对" : "已答错") : "未作答";
+      const classes = ["sheet-cell"];
+      if (record) classes.push(record.correct ? "ok" : "bad");
+      if (state.currentId === id) classes.push("current");
+      return `<button type="button" class="${classes.join(" ")}" data-id="${id}" aria-label="第${index + 1}题，${TYPE_META[q.type].label}，${status}" title="${TYPE_META[q.type].label} · ${status}">${index + 1}</button>`;
+    }).join("");
+  }
+
+  function renderOptionMarkup(q, record, recite) {
+    const selected = recite
+      ? q.answer
+      : record
+        ? record.selected
+        : sortLetters(drafts.get(q.id) || []);
+    const selectedSet = new Set(selected);
+    const answerSet = new Set(q.answer);
+    const showingAnswer = recite || Boolean(record);
+
+    return q.options.map((option, index) => {
+      const letter = ANSWER_LETTERS[index];
+      const isCorrect = answerSet.has(letter);
+      const isSelected = selectedSet.has(letter);
+      const classes = ["option"];
+      let mark = "";
+
+      if (recite) {
+        if (isCorrect) classes.push("correct");
+      } else if (record) {
+        if (isCorrect) classes.push("correct");
+        else if (isSelected) classes.push("wrong");
+      } else if (isSelected) {
+        classes.push("selected");
+      }
+
+      if (showingAnswer) {
+        if (isCorrect) mark = '<span class="option-mark" aria-label="正确答案">✓</span>';
+        else if (isSelected) mark = '<span class="option-mark" aria-label="你的选择错误">✕</span>';
+      }
+
+      return `<button type="button" class="${classes.join(" ")}" data-option="${letter}" aria-pressed="${String(!showingAnswer && isSelected)}" ${showingAnswer ? "disabled" : ""}>
+        <span class="option-key">${letter}</span>
+        <span class="option-text">${escapeHTML(option)}</span>
+        ${mark}
+      </button>`;
+    }).join("");
+  }
+
+  function answerTokens(q, letters, tokenClass = "answer-token") {
+    const set = new Set(letters);
+    return q.options.map((option, index) => {
+      const letter = ANSWER_LETTERS[index];
+      if (!set.has(letter)) return "";
+      return `<span class="${tokenClass}"><strong>${letter}．</strong>${escapeHTML(option)}</span>`;
+    }).join("");
+  }
+
+  function renderFeedback(q, record) {
+    const recite = Boolean(state.recite);
+    if (!recite && !record) return "";
+
+    if (recite) {
+      return `<section class="feedback recite" aria-live="polite">
+        <div class="feedback-head">
+          <span class="feedback-icon" aria-hidden="true">答</span>
+          <h3>答案与速记</h3>
+          <span class="score-pill">背题模式 · 不记分</span>
+        </div>
+        <div class="answer-row">
+          <span class="answer-label">正确答案</span>
+          ${answerTokens(q, q.answer, "answer-token correct-token")}
+        </div>
+        <div class="tip"><span class="tip-label">速记</span><p>${escapeHTML(q.tip)}</p></div>
+      </section>`;
+    }
+
+    const isCorrect = record.correct;
+    const stillInWrongBook = wrongSet.has(q.id);
+    const note = isCorrect
+      ? stillInWrongBook
+        ? "这次答对了，但题目还留在错题本。确认掌握后，可以点“已掌握，移出错题本”。"
+        : ""
+      : "已自动收入错题本，稍后可以直接刷错题。";
+
+    return `<section class="feedback ${isCorrect ? "ok" : "bad"}" aria-live="polite">
+      <div class="feedback-head">
+        <span class="feedback-icon" aria-hidden="true">${isCorrect ? "✓" : "✕"}</span>
+        <h3>${isCorrect ? "回答正确" : "回答错误"}</h3>
+        <span class="score-pill">本题${isCorrect ? `得 ${q.points} 分` : "不得分"}</span>
+      </div>
+      <div class="answer-row">
+        <span class="answer-label">正确答案</span>
+        ${answerTokens(q, q.answer, "answer-token correct-token")}
+      </div>
+      ${isCorrect ? "" : `<div class="answer-row">
+        <span class="answer-label">你的答案</span>
+        ${answerTokens(q, record.selected, "answer-token wrong-token")}
+      </div>`}
+      ${note ? `<p class="feedback-note">${note}</p>` : ""}
+      <div class="tip"><span class="tip-label">速记</span><p>${escapeHTML(q.tip)}</p></div>
+    </section>`;
+  }
+
+  function renderQuestion() {
+    const q = currentQuestion();
+    if (!q) {
+      renderEmptyQuestion();
+      return;
+    }
+
+    const index = currentIndex();
+    const record = state.answers[q.id];
+    const recite = Boolean(state.recite);
+    const showingAnswer = recite || Boolean(record);
+    const draft = sortLetters(drafts.get(q.id) || []);
+    const optionHTML = renderOptionMarkup(q, record, recite);
+    const feedbackHTML = renderFeedback(q, record);
+    const isLast = index === sequence.length - 1;
+    const nextLabel = isLast ? "完成本轮" : "下一题";
+    let actionsMain = "";
+
+    if (recite) {
+      actionsMain = `<button type="button" class="btn btn-primary" data-action="next">${nextLabel}</button>`;
+    } else if (record) {
+      const removeButton = record.correct && wrongSet.has(q.id)
+        ? '<button type="button" class="btn btn-ghost" data-action="removeWrong">已掌握，移出错题本</button>'
+        : "";
+      actionsMain = `${removeButton}<button type="button" class="btn btn-ghost" data-action="redo">重做本题</button><button type="button" class="btn btn-primary" data-action="next">${nextLabel}</button>`;
+    } else {
+      actionsMain = `<button type="button" class="btn btn-primary" data-action="submit" ${draft.length ? "" : "disabled"}>提交答案</button>`;
+    }
+
+    els.questionCard.dataset.type = q.type;
+    els.questionCard.innerHTML = `
+      ${recite ? `<div class="recite-banner"><span class="dot" aria-hidden="true">背</span><span>背题模式已开启：直接显示答案，不记录本题作答。</span><button type="button" data-action="exitRecite">退出背题</button></div>` : ""}
+      <div class="q-top">
+        <span class="badge badge-${q.type}">${TYPE_META[q.type].label}</span>
+        <span class="points">${q.points} 分</span>
+        <span class="topic-tag">${escapeHTML(q.topic)}</span>
+        <span class="q-position">第 ${index + 1} / ${sequence.length} 题</span>
+      </div>
+      <h2 class="question-stem" id="questionStem">${escapeHTML(q.stem)}</h2>
+      ${q.type === "multi" && !showingAnswer ? '<p class="q-hint">多选题：选全才得分；少选、错选、多选均不得分。</p>' : ""}
+      <div class="options" role="group" aria-label="选项">${optionHTML}</div>
+      ${feedbackHTML}
+      <div class="actions">
+        <button type="button" class="btn btn-quiet" data-action="prev" ${index === 0 ? "disabled" : ""}>← 上一题</button>
+        <div class="actions-main">${actionsMain}</div>
+      </div>
+      <p class="shortcut-hint"><span><kbd>A</kbd>–<kbd>E</kbd> / <kbd>1</kbd>–<kbd>5</kbd> 选择</span><span><kbd>Enter</kbd> 提交 / 下一题</span><span><kbd>←</kbd> <kbd>→</kbd> 切题</span></p>
+    `;
+  }
+
+  function renderEmptyQuestion() {
+    const wrongMode = state.mode === "wrong";
+    const filterLabel = state.filter === "all" ? "" : TYPE_META[state.filter]?.label.replace("题", "");
+    let title = "这里暂时没有题目";
+    let description = "换一个题型或切换练习范围试试。";
+    let buttonLabel = "去看全部题目";
+    let action = "goAll";
+
+    if (wrongMode && wrongSet.size === 0) {
+      title = "错题本还是空的";
+      description = "先去全部题目里刷几题。答错的题会自动收进来，之后就能专门重练。";
+      buttonLabel = "去刷全部题目";
+      action = "goAll";
+    } else if (wrongMode && filterLabel) {
+      title = `错题本里暂时没有${filterLabel}题`;
+      description = "可以切回全部题型，或者换一种题型继续重练。";
+      buttonLabel = "查看全部错题";
+      action = "clearFilter";
+    }
+
+    els.questionCard.dataset.type = "empty";
+    els.questionCard.innerHTML = `<div class="empty-state">
+      <div class="empty-mark" aria-hidden="true">空</div>
+      <h2>${title}</h2>
+      <p>${description}</p>
+      <button type="button" class="btn btn-primary" data-action="${action}">${buttonLabel}</button>
+    </div>`;
+  }
+
+  function renderPractice() {
+    renderTopStats();
+    renderControls();
+    renderRound();
+    renderSheet();
+    renderQuestion();
+  }
+
+  function getCurrentDraft() {
+    const q = currentQuestion();
+    if (!q) return [];
+    return sortLetters(drafts.get(q.id) || []);
+  }
+
+  function selectOption(letter) {
+    const q = currentQuestion();
+    if (!q || state.recite || state.answers[q.id]) return;
+    if (!ANSWER_LETTERS.slice(0, q.options.length).includes(letter)) return;
+
+    const qDraft = new Set(drafts.get(q.id) || []);
+    if (q.type === "multi") {
+      if (qDraft.has(letter)) qDraft.delete(letter);
+      else qDraft.add(letter);
+    } else {
+      qDraft.clear();
+      qDraft.add(letter);
+    }
+
+    if (qDraft.size) drafts.set(q.id, qDraft);
+    else drafts.delete(q.id);
+
+    const draft = [...qDraft];
+    const submit = $('[data-action="submit"]', els.questionCard);
+    if (submit) submit.disabled = draft.length === 0;
+
+    $$(".option", els.questionCard).forEach(button => {
+      const selected = draft.includes(button.dataset.option);
+      button.classList.toggle("selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function preferredFocus() {
+    return [$('[data-action="next"]', els.questionCard), $('[data-action="submit"]', els.questionCard), $(".option", els.questionCard), els.questionCard]
+      .find(element => element && !element.disabled) || els.questionCard;
+  }
+
+  function focusAfterRedraw() {
+    window.requestAnimationFrame(() => {
+      const target = preferredFocus();
+      if (target && typeof target.focus === "function") {
+        target.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function submitCurrent() {
+    const q = currentQuestion();
+    if (!q || state.recite || state.answers[q.id]) return;
+    const selected = getCurrentDraft();
+    if (!selected.length) {
+      showToast("先选一个答案，再提交");
+      return;
+    }
+
+    const correct = isExactAnswer(q, selected);
+    state.answers[q.id] = { selected, correct, ts: Date.now() };
+    if (!correct) wrongSet.add(q.id);
+    drafts.delete(q.id);
+    persist();
+    renderPractice();
+    if (!correct) showToast("已收入错题本");
+    focusAfterRedraw();
+  }
+
+  function goToAdjacent(direction) {
+    const index = currentIndex();
+    if (index < 0) return;
+    const nextIndex = index + direction;
+    if (nextIndex < 0 || nextIndex >= sequence.length) return;
+    state.currentId = sequence[nextIndex];
+    persist();
+    renderPractice();
+    scrollToQuestion();
+    focusAfterRedraw();
+  }
+
+  function goNext() {
+    const index = currentIndex();
+    if (index < 0) return;
+    if (index >= sequence.length - 1) {
+      openFinishDialog();
+      return;
+    }
+    state.currentId = sequence[index + 1];
+    persist();
+    renderPractice();
+    scrollToQuestion();
+    focusAfterRedraw();
+  }
+
+  function scrollToQuestion() {
+    if (state.tab !== "practice") return;
+    els.questionCard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  function restartRound() {
+    if (!Object.keys(state.answers).length) {
+      showToast("本轮还没有作答记录");
+      return;
+    }
+    const ok = window.confirm("清空本轮答题记录并重新开始？\n\n错题本会保留，只清空已答/已判分的记录。");
+    if (!ok) return;
+    state.answers = {};
+    drafts.clear();
+    rebuildSequence();
+    if (sequence.length) state.currentId = sequence[0];
+    persist();
+    renderPractice();
+    showToast("已开始新一轮，错题本保留");
+    scrollToQuestion();
+  }
+
+  function redoCurrent() {
+    const q = currentQuestion();
+    if (!q || state.recite) return;
+    if (!state.answers[q.id]) return;
+    delete state.answers[q.id];
+    drafts.delete(q.id);
+    persist();
+    renderPractice();
+    focusAfterRedraw();
+  }
+
+  function removeWrong(id) {
+    if (!wrongSet.has(id)) return;
+    wrongSet.delete(id);
+    state.wrongIds = [...wrongSet];
+    if (state.mode === "wrong") {
+      removeFromSequence(id);
+    }
+    persist();
+    renderTopStats();
+    renderControls();
+    if (state.tab === "practice") {
+      renderPractice();
+    } else if (state.tab === "wrong") {
+      renderWrong();
+    }
+    showToast("已移出错题本");
+  }
+
+  function clearWrong() {
+    if (!wrongSet.size) {
+      showToast("错题本已经是空的");
+      return;
+    }
+    const ok = window.confirm(`确定清空错题本中的 ${wrongSet.size} 道题吗？\n\n此操作不可撤销，但不会清空本轮答题记录。`);
+    if (!ok) return;
+    wrongSet.clear();
+    state.wrongIds = [];
+    if (state.mode === "wrong") {
+      sequence = [];
+      state.currentId = null;
+    }
+    persist();
+    renderTopStats();
+    renderControls();
+    if (state.tab === "practice") renderPractice();
+    renderWrong();
+    showToast("错题本已清空");
+  }
+
+  function startWrongPractice(id) {
+    if (!wrongSet.has(id)) return;
+    // “重做这题”从空白开始，不把上一次的作答结果带进新一轮。
+    delete state.answers[id];
+    drafts.delete(id);
+    state.mode = "wrong";
+    state.filter = "all";
+    state.recite = false;
+    rebuildSequence();
+    if (sequence.includes(id)) state.currentId = id;
+    persist();
+    switchTab("practice", { scroll: false });
+    renderPractice();
+    scrollToQuestion();
+  }
+
+  function openFinishDialog() {
+    const total = sequence.length;
+    const doneIds = sequence.filter(id => state.answers[id]);
+    const correct = doneIds.filter(id => state.answers[id].correct).length;
+    els.finishTotal.textContent = String(total);
+    els.finishDone.textContent = String(doneIds.length);
+    els.finishCorrect.textContent = String(correct);
+
+    if (doneIds.length === total && total > 0) {
+      els.finishTitle.textContent = "这一组刷完了";
+      els.finishSummary.textContent = wrongSet.size
+        ? `错题本里还有 ${wrongSet.size} 道待复习题。把它们清掉，比继续开新题更划算。`
+        : "错题本已经清空，可以回到背诵口诀，把固定搭配再过一遍。";
+    } else {
+      els.finishTitle.textContent = "这一组先到这里";
+      els.finishSummary.textContent = `本组还有 ${total - doneIds.length} 道题没作答。可以留在本页继续，也可以先去复习错题。`;
+    }
+
+    if (wrongSet.size) {
+      els.finishPrimary.textContent = `去错题本（${wrongSet.size}）`;
+      els.finishPrimary.dataset.target = "wrong";
+    } else {
+      els.finishPrimary.textContent = "看背诵口诀";
+      els.finishPrimary.dataset.target = "notes";
+    }
+
+    if (typeof els.finishDialog.showModal === "function") {
+      els.finishDialog.showModal();
+    } else {
+      if (window.confirm(`${els.finishTitle.textContent}\n\n${els.finishSummary.textContent}`)) {
+        switchTab(els.finishPrimary.dataset.target);
+      }
+    }
+  }
+
+  function renderWrong() {
+    const ids = [...wrongSet].filter(id => BY_ID.has(id));
+    if (!ids.length) {
+      els.wrongContent.innerHTML = `<div class="empty-box">
+        <div class="empty-mark" aria-hidden="true">净</div>
+        <h2>错题本清空了</h2>
+        <p>答错的题会自动收进来。现在没有待复习的题目，可以去刷一轮新题，或者看背诵口诀。</p>
+        <button type="button" class="btn btn-primary" data-wrong-action="goPractice">去刷题</button>
+      </div>`;
+      return;
+    }
+
+    els.wrongContent.innerHTML = `<div class="wrong-list">${ids.map(id => {
+      const q = BY_ID.get(id);
+      const record = state.answers[id];
+      const correctTokens = answerTokens(q, q.answer, "answer-token correct-token");
+      const lastWrong = record && !record.correct
+        ? `<div class="wrong-answer-row"><span class="answer-label">你当时选的</span>${answerTokens(q, record.selected, "answer-token wrong-token")}</div>`
+        : "";
+      const status = record && record.correct
+        ? '<div class="wrong-state">✓ 最近一次已答对，确认后可以移出</div>'
+        : '<div class="wrong-state pending">待重练，先自己回忆再对答案</div>';
+
+      return `<article class="wrong-card">
+        <div class="wrong-top">
+          <span class="badge badge-${q.type}">${TYPE_META[q.type].label}</span>
+          <span class="points">${q.points} 分</span>
+          <span class="topic-tag">${escapeHTML(q.topic)}</span>
+        </div>
+        <h3 class="wrong-stem">${escapeHTML(q.stem)}</h3>
+        <div class="wrong-answer-area">
+          <div class="wrong-answer-row">
+            <span class="answer-label">正确答案</span>
+            ${correctTokens}
+          </div>
+          ${lastWrong}
+          ${status}
+        </div>
+        <p class="wrong-tip"><strong>速记：</strong>${escapeHTML(q.tip)}</p>
+        <div class="wrong-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-wrong-action="redo" data-id="${q.id}">重做这题</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-wrong-action="remove" data-id="${q.id}">移出错题本</button>
+        </div>
+      </article>`;
+    }).join("")}</div>`;
+  }
+
+  function handlePracticeAction(action) {
+    if (action === "submit") submitCurrent();
+    else if (action === "next") goNext();
+    else if (action === "prev") goToAdjacent(-1);
+    else if (action === "redo") redoCurrent();
+    else if (action === "removeWrong") {
+      const q = currentQuestion();
+      if (q) removeWrong(q.id);
+    } else if (action === "exitRecite") {
+      state.recite = false;
+      persist();
+      renderPractice();
+    } else if (action === "goAll") {
+      state.mode = "all";
+      state.filter = "all";
+      state.recite = false;
+      rebuildSequence();
+      persist();
+      renderPractice();
+    } else if (action === "clearFilter") {
+      state.filter = "all";
+      rebuildSequence();
+      persist();
+      renderPractice();
+    }
+  }
+
+  function handleKeydown(event) {
+    if (els.finishDialog.open) return;
+    if (state.tab !== "practice") return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (target && target.matches && target.matches("input, textarea, select")) return;
+    if (!currentQuestion()) return;
+
+    const isOption = Boolean(target && target.closest && target.closest("[data-option]"));
+    const isInteractive = Boolean(target && target.closest && target.closest("button, a, label, summary"));
+    const key = event.key;
+
+    if (key === "ArrowLeft" || key === "ArrowRight") {
+      if (isInteractive && !isOption) return;
+      event.preventDefault();
+      goToAdjacent(key === "ArrowRight" ? 1 : -1);
+      return;
+    }
+
+    if (key === "Enter") {
+      if (isOption) return;
+      if (isInteractive) return;
+      event.preventDefault();
+      const q = currentQuestion();
+      if (!q) return;
+      if (state.recite || state.answers[q.id]) {
+        goNext();
+      } else if (getCurrentDraft().length) {
+        submitCurrent();
+      } else {
+        showToast("先选一个答案，再提交");
+      }
+      return;
+    }
+
+    if (key.length === 1) {
+      const upper = key.toUpperCase();
+      let letter = "";
+      if (/^[A-E]$/.test(upper)) letter = upper;
+      else if (/^[1-5]$/.test(upper)) letter = ANSWER_LETTERS[Number(upper) - 1];
+      if (!letter) return;
+      if (isInteractive && !isOption) return;
+      const q = currentQuestion();
+      if (!q || state.recite || state.answers[q.id]) return;
+      event.preventDefault();
+      selectOption(letter);
+    }
+  }
+
+  loadState();
+  wrongSet = new Set(state.wrongIds);
+  rebuildSequence();
+  setTabControls(state.tab);
+  renderControls();
+  renderTopStats();
+  renderWrong();
+  renderPractice();
+
+  $$(".tab").forEach(button => {
+    button.addEventListener("click", () => switchTab(button.dataset.tab));
+  });
+
+  $("#modeSeg").addEventListener("click", event => {
+    const button = event.target.closest("[data-mode]");
+    if (!button) return;
+    state.mode = button.dataset.mode;
+    rebuildSequence();
+    persist();
+    renderPractice();
+    scrollToQuestion();
+  });
+
+  $("#filterChips").addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    state.filter = button.dataset.filter;
+    rebuildSequence();
+    persist();
+    renderPractice();
+    scrollToQuestion();
+  });
+
+  $("#orderSeg").addEventListener("click", event => {
+    const button = event.target.closest("[data-order]");
+    if (!button) return;
+    state.order = button.dataset.order;
+    rebuildSequence();
+    persist();
+    renderPractice();
+  });
+
+  els.reciteToggle.addEventListener("change", () => {
+    state.recite = els.reciteToggle.checked;
+    persist();
+    renderPractice();
+  });
+
+  $("#restartRound").addEventListener("click", restartRound);
+
+  $("#startWrongPractice").addEventListener("click", () => {
+    if (!wrongSet.size) {
+      showToast("错题本还是空的");
+      return;
+    }
+    const answeredWrong = [...wrongSet].filter(id => state.answers[id]).length;
+    if (answeredWrong) {
+      const ok = window.confirm(`清除错题本中 ${answeredWrong} 道题的作答记录，开始重练？\n\n错题本会保留，只清空这些题上一次的对错结果。`);
+      if (!ok) return;
+      wrongSet.forEach(id => { delete state.answers[id]; });
+      drafts.clear();
+    }
+    state.mode = "wrong";
+    state.filter = "all";
+    state.recite = false;
+    rebuildSequence();
+    if (sequence.length) state.currentId = sequence[0];
+    persist();
+    switchTab("practice", { scroll: false });
+    renderPractice();
+    scrollToQuestion();
+  });
+
+  $("#clearWrong").addEventListener("click", clearWrong);
+
+  els.finishPrimary.addEventListener("click", () => {
+    const target = els.finishPrimary.dataset.target || "wrong";
+    els.finishDialog.close();
+    switchTab(target);
+  });
+  els.finishClose.addEventListener("click", () => els.finishDialog.close());
+
+  els.questionCard.addEventListener("click", event => {
+    const option = event.target.closest("[data-option]");
+    if (option) {
+      selectOption(option.dataset.option);
+      return;
+    }
+    const actionButton = event.target.closest("[data-action]");
+    if (actionButton) {
+      handlePracticeAction(actionButton.dataset.action);
+    }
+  });
+
+  els.sheetGrid.addEventListener("click", event => {
+    const cell = event.target.closest("[data-id]");
+    if (!cell) return;
+    state.currentId = cell.dataset.id;
+    persist();
+    renderPractice();
+    scrollToQuestion();
+  });
+
+  els.wrongContent.addEventListener("click", event => {
+    const actionButton = event.target.closest("[data-wrong-action]");
+    if (!actionButton) return;
+    const action = actionButton.dataset.wrongAction;
+    const id = actionButton.dataset.id;
+    if (action === "goPractice") {
+      switchTab("practice");
+    } else if (action === "redo") {
+      startWrongPractice(id);
+    } else if (action === "remove") {
+      removeWrong(id);
+    }
+  });
+
+  document.addEventListener("keydown", handleKeydown);
+})();
+</script>
+</body>
+</html>
